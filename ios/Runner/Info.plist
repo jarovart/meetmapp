@@ -50,7 +50,11 @@
 			<string>en</string>
 			<string>de</string>
 		</array>
+		<key>ITSAppUsesNonExemptEncryption</key>
+		<false/>
 		<key>NSLocationWhenInUseUsageDescription</key>
+		<string>Casttime4me uses your location to show nearby events and allow you to create locations on the map.</string>
+		<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 		<string>Casttime4me uses your location to show nearby events and allow you to create locations on the map.</string>
 		<key>NSLocationDefaultAccuracyReduced</key>
 		<true/>
