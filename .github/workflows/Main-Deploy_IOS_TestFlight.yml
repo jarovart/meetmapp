@@ -106,6 +106,9 @@ jobs:
           grep "FLUTTER_BUILD_NAME\|FLUTTER_BUILD_NUMBER" ios/Flutter/Generated.xcconfig
           /usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" build/ios/iphoneos/Runner.app/Info.plist
           /usr/libexec/PlistBuddy -c "Print CFBundleVersion" build/ios/iphoneos/Runner.app/Info.plist
+
+      - name: Inspect ios directory
+        run: ls -la ios/
       
       - name: Archive iOS app
         run: |
