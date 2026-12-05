@@ -6,7 +6,7 @@ import 'package:casttime/features/location/presentation/bloc/location_event.dart
 import 'package:casttime/features/location/presentation/bloc/location_state.dart';
 import 'package:casttime/features/location/presentation/util/sheet_size_memory.dart';
 import 'package:casttime/features/location/presentation/widgets/locationdetail/location_details_content.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LocationDetailsBottomSheet extends StatefulWidget {

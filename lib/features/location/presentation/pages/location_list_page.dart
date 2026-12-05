@@ -10,7 +10,7 @@ import 'package:casttime/features/location/presentation/bloc/location_list_event
 import 'package:casttime/features/location/presentation/bloc/location_list_state.dart';
 import 'package:casttime/features/location/presentation/pages/widget/location_card.dart';
 import 'package:casttime/features/location/presentation/pages/widget/search_filter_bar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LocationsListPage extends StatelessWidget {

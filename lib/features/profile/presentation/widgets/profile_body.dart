@@ -8,7 +8,7 @@ import 'package:casttime/features/profile/presentation/widgets/info_section.dart
 import 'package:casttime/features/profile/presentation/widgets/location_tab.dart';
 import 'package:casttime/features/profile/presentation/widgets/header_section.dart';
 import 'package:casttime/features/profile/presentation/widgets/stats_section.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
 class ProfileBody extends StatelessWidget {

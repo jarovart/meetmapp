@@ -4,7 +4,7 @@ import 'package:casttime/features/map/presentation/bloc/map_event.dart';
 import 'package:casttime/features/map/presentation/widgets/mapsearch/map_search_deco.dart';
 import 'package:casttime/features/map/presentation/widgets/mapsearch/map_search_results_list.dart';
 import 'package:casttime/features/map/presentation/widgets/mapsearch/map_search_textfield.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class MapSearchOverlay extends StatefulWidget {

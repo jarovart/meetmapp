@@ -2,7 +2,7 @@ import 'package:casttime/app/localization/l10n_extension.dart';
 import 'package:casttime/app/presentation/util/load_status.dart';
 import 'package:casttime/features/profile/domain/model/user_profile.dart';
 import 'package:casttime/features/profile/presentation/widgets/profile_scaffold.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ProfileBody extends StatelessWidget {
   const ProfileBody({

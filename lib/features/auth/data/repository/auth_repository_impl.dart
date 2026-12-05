@@ -13,7 +13,7 @@ import 'package:casttime/features/auth/data/mapper/refresh_token_response_dto_ma
 import 'package:casttime/features/auth/domain/model/auth_tokens.dart';
 import 'package:casttime/features/auth/domain/model/auth_session.dart';
 import 'package:casttime/features/auth/domain/repository/auth_repository.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:injectable/injectable.dart';
 
 @LazySingleton(as: AuthRepository)

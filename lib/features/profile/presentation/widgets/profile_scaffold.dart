@@ -6,7 +6,7 @@ import 'package:casttime/features/profile/presentation/cubit/created_locations_c
 import 'package:casttime/features/profile/presentation/cubit/joined_locations_cubit.dart';
 import 'package:casttime/features/profile/presentation/cubit/liked_locations_cubit.dart';
 import 'package:casttime/features/profile/presentation/widgets/profile_body.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ProfileScaffold extends StatelessWidget {

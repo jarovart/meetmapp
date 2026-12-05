@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:casttime/features/image/presentation/widgets/imageviewer_widget.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ImageGalleryWidget extends StatefulWidget {
   final bool dragHandle;

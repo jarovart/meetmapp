@@ -1,7 +1,7 @@
 // app/presentation/widget/centered_message.dart
 import 'package:casttime/app/config/app_config.dart';
 import 'package:casttime/app/localization/l10n_extension.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CenteredMessage extends StatelessWidget {
   const CenteredMessage({

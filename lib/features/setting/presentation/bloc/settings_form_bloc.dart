@@ -10,7 +10,7 @@ import 'package:casttime/features/setting/domain/repository/settings_repository.
 import 'package:casttime/features/setting/presentation/bloc/settings_form_event.dart';
 import 'package:casttime/features/setting/presentation/bloc/settings_form_state.dart';
 import 'package:casttime/features/setting/presentation/cubit/app_settings_cubit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 

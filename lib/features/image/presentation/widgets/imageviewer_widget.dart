@@ -1,5 +1,5 @@
 import 'package:casttime/features/map/presentation/widgets/arrowbutton_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 
 class ImageGalleryViewer extends StatefulWidget {

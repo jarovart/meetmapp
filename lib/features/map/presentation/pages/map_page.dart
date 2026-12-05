@@ -14,7 +14,7 @@ import 'package:casttime/features/map/presentation/widgets/mapmarker/location_ma
 import 'package:casttime/features/map/presentation/widgets/mapmarker/my_location_marker.dart';
 import 'package:casttime/features/map/presentation/widgets/mapsearch/map_search_dismiss_barrier.dart';
 import 'package:casttime/features/map/presentation/widgets/mapsearch/map_search_overlay.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:go_router/go_router.dart';

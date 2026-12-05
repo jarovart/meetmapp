@@ -3,7 +3,7 @@ import 'package:casttime/core/storage/preferences_repository.dart';
 import 'package:casttime/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:casttime/features/setting/domain/model/app_settings.dart';
 import 'package:casttime/features/setting/domain/repository/settings_repository.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 

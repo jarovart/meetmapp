@@ -4,7 +4,7 @@ import 'package:casttime/app/navigation/widgets/edit_bar_row.dart';
 import 'package:casttime/app/navigation/widgets/nav_row.dart';
 import 'package:casttime/app/presentation/cubit/edit_bar_cubit.dart';
 import 'package:casttime/features/auth/presentation/cubit/auth_cubit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 

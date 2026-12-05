@@ -1,7 +1,7 @@
 import 'package:casttime/app/localization/l10n_extension.dart';
 import 'package:casttime/app/presentation/widget/bottombar_layout_widget.dart';
 import 'package:casttime/features/support/widget/support_card.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class SupportPage extends StatelessWidget {

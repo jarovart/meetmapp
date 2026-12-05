@@ -4,7 +4,7 @@ import 'package:casttime/features/profile/domain/model/user_profile.dart';
 import 'package:casttime/features/profile/domain/service/user_profile_service.dart';
 import 'package:casttime/features/profile/presentation/bloc/user_profile_event.dart';
 import 'package:casttime/features/profile/presentation/bloc/user_profile_state.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 

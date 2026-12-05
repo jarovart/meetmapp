@@ -1,7 +1,7 @@
 import 'package:casttime/app/navigation/util/route_config.dart';
 import 'package:casttime/features/image/presentation/widgets/thumbnail_image_util.dart';
 import 'package:casttime/features/profile/domain/model/user_profile.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 class UserCard extends StatelessWidget {

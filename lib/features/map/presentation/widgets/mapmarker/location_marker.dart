@@ -1,5 +1,5 @@
 import 'package:casttime/features/location/domain/model/location.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class LocationMarker extends StatelessWidget {
   final Location location;

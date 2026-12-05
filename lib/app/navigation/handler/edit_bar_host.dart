@@ -1,6 +1,6 @@
 import 'package:casttime/app/navigation/handler/edit_bar_handler.dart';
 import 'package:casttime/app/presentation/cubit/edit_bar_cubit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 mixin EditBarHost<T extends StatefulWidget> on State<T> {

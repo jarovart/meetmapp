@@ -1,6 +1,6 @@
 import 'package:casttime/app/localization/l10n_extension.dart';
 import 'package:casttime/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 typedef NavAction = void Function(BuildContext context);
 typedef NavLabel = String Function(AppLocalizations l10n);

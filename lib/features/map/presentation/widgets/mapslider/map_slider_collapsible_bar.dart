@@ -1,5 +1,5 @@
 import 'package:casttime/features/map/presentation/widgets/mapslider/map_slider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CollapsibleFilterBar extends StatelessWidget {
   const CollapsibleFilterBar({super.key, this.visible = true});

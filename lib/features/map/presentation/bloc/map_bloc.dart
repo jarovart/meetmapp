@@ -8,7 +8,7 @@ import 'package:casttime/features/location/domain/serviceinterface/location_serv
 import 'package:casttime/features/map/domain/service/location_permission_service.dart';
 import 'package:casttime/features/map/presentation/bloc/map_event.dart';
 import 'package:casttime/features/map/presentation/bloc/map_state.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:injectable/injectable.dart';
 import 'package:latlong2/latlong.dart';
