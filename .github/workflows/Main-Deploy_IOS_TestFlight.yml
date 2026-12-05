@@ -113,7 +113,7 @@ jobs:
       - name: Archive iOS app
         run: |
           xcodebuild archive \
-            -workspace ios/Runner.xcworkspace \
+            -project ios/Runner.xcodeproj \
             -scheme Runner \
             -configuration Release \
             -destination "generic/platform=iOS" \
