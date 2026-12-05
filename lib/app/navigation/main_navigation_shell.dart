@@ -44,11 +44,12 @@ class MainNavigationShell extends StatelessWidget {
                 borderRadius: BorderRadius.circular(30),
                 border: Border.all(color: colors.outlineVariant),
                 boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.16),
-                    blurRadius: 24,
-                    offset: const Offset(0, 10),
-                  ),
+                  if (Theme.of(context).brightness != Brightness.dark)
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.16),
+                      blurRadius: 24,
+                      offset: const Offset(0, 10),
+                    ),
                 ],
               ),
               child: Column(
