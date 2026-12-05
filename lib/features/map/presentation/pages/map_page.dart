@@ -14,10 +14,9 @@ import 'package:casttime/features/map/presentation/widgets/mapmarker/location_ma
 import 'package:casttime/features/map/presentation/widgets/mapmarker/my_location_marker.dart';
 import 'package:casttime/features/map/presentation/widgets/mapsearch/map_search_dismiss_barrier.dart';
 import 'package:casttime/features/map/presentation/widgets/mapsearch/map_search_overlay.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_map/flutter_map.dart';
-import 'package:flutter_map_marker_cluster/flutter_map_marker_cluster.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 
@@ -233,7 +232,7 @@ class _MapPageState extends State<MapPage> {
       }).toList(),
     );
   }
-
+  /*
   Widget _buildLocationsLayer1(BuildContext context) {
     final mapBloc = context.read<MapBloc>();
 
@@ -281,7 +280,7 @@ class _MapPageState extends State<MapPage> {
         },
       ),
     );
-  }
+  }*/
 
   void _onLocationTapped(BuildContext context, Location location, double zoom) {
     debugPrint("location tapped: ${location.title}");

@@ -4,7 +4,7 @@ import 'package:casttime/features/profile/domain/model/location_list_type.dart';
 import 'package:casttime/features/profile/presentation/cubit/location_list_cubit.dart';
 import 'package:casttime/features/profile/presentation/cubit/location_list_state.dart';
 import 'package:casttime/features/profile/presentation/widgets/locationlist_tab.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LocationTab<T extends LocationListCubit> extends StatelessWidget {

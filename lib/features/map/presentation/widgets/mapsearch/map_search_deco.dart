@@ -1,5 +1,5 @@
 // Reine Deko, kennt weder Bloc noch TextField-Details.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AnimatedSearchDecoration extends StatelessWidget {
   const AnimatedSearchDecoration({

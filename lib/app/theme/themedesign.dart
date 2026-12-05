@@ -1,5 +1,5 @@
 import 'package:casttime/app/theme/appdesign.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ThemeDesign {
   static ThemeData getPreviewThemeByAppDesign(

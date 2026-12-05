@@ -3,7 +3,7 @@ import 'package:casttime/features/auth/presentation/cubit/auth_state.dart';
 import 'package:casttime/features/image/data/mapper/util/image_utils.dart';
 import 'package:casttime/features/image/presentation/widgets/thumbnail_image_util.dart';
 import 'package:casttime/features/profile/presentation/cubit/my_profile_cubit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ProfileNavIcon extends StatelessWidget {

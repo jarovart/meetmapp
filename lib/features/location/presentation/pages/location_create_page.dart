@@ -5,6 +5,7 @@ import 'package:casttime/app/di/injection.dart';
 import 'package:casttime/app/localization/app_failure_localization.dart';
 import 'package:casttime/app/localization/l10n_extension.dart';
 import 'package:casttime/app/navigation/handler/edit_bar_host.dart';
+import 'package:casttime/app/navigation/model/nav_ids.dart';
 import 'package:casttime/app/navigation/util/route_config.dart';
 import 'package:casttime/app/presentation/banner/appbanner_cubit.dart';
 import 'package:casttime/features/location/presentation/bloc/location_create_bloc.dart';
@@ -13,7 +14,7 @@ import 'package:casttime/features/location/presentation/bloc/location_create_sta
 import 'package:casttime/features/location/presentation/pages/widget/location_position_picker_widget.dart';
 import 'package:casttime/features/map/presentation/bloc/map_bloc.dart';
 import 'package:casttime/features/map/presentation/bloc/map_event.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -51,17 +52,25 @@ class _LocationCreateViewState extends State<_LocationCreateView>
   final _picker = ImagePicker();
 
   @override
-  String get editBarOwnerId => 'location-create';
+  String get editBarOwnerId => NavIds.create;
 
   @override
-  VoidCallback get onEditBarCancel =>
-      () => context.go(RouteConfig.mapUrl);
+  VoidCallback get onEditBarCancel => () {
+    if (!mounted) return;
+    context.go(RouteConfig.mapUrl);
+  };
 
   @override
-  VoidCallback get onEditBarSave => _submit;
+  VoidCallback get onEditBarSave => () {
+    if (!mounted) return;
+    _submit();
+  };
 
   @override
-  VoidCallback get onEditBarReset => _resetForm;
+  VoidCallback get onEditBarReset => () {
+    if (!mounted) return;
+    _resetForm();
+  };
 
   @override
   bool get isBusy {
@@ -124,189 +133,192 @@ class _LocationCreateViewState extends State<_LocationCreateView>
   Widget build(BuildContext context) {
     final l10n = context.l10n;
 
-    return BlocConsumer<LocationCreateBloc, LocationCreateState>(
-      listenWhen: (p, c) =>
-          p.step != c.step ||
-          p.isProcessingImage != c.isProcessingImage ||
-          p.failure != c.failure ||
-          p.address != c.address,
-      listener: (context, state) {
-        if (state.failure != null) {
-          context.read<AppBannerCubit>().showFailure(state.failure!);
-        }
-        if (state.address != _addressCtrl.text) {
-          _addressCtrl.text = state.address;
-        }
-        debugPrint('step=${state.step} failure=${state.failure}');
-        publishEditBar();
-        if (state.step == CreateStep.done && state.createdLocation != null) {
-          _resetForm();
-          context.read<MapBloc>().add(
-            MapLocationSelected(
-              state.createdLocation!,
-              zoom: 5,
-              newCreatedLocation: true,
-            ),
-          );
-          context.go(RouteConfig.mapUrl);
-        }
-      },
-      builder: (context, state) {
-        return Stack(
-          children: [
-            SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(
-                16,
-                16,
-                16,
-                AppConfig.maxNavigationDockBarHeight,
+    return SafeArea(
+      bottom: false,
+      child: BlocConsumer<LocationCreateBloc, LocationCreateState>(
+        listenWhen: (p, c) =>
+            p.step != c.step ||
+            p.isProcessingImage != c.isProcessingImage ||
+            p.failure != c.failure ||
+            p.address != c.address,
+        listener: (context, state) {
+          if (state.failure != null) {
+            context.read<AppBannerCubit>().showFailure(state.failure!);
+          }
+          if (state.address != _addressCtrl.text) {
+            _addressCtrl.text = state.address;
+          }
+          debugPrint('step=${state.step} failure=${state.failure}');
+          publishEditBar();
+          if (state.step == CreateStep.done && state.createdLocation != null) {
+            _resetForm();
+            context.read<MapBloc>().add(
+              MapLocationSelected(
+                state.createdLocation!,
+                zoom: 5,
+                newCreatedLocation: true,
               ),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    maxWidth: AppConfig.maxAppWidth,
-                  ),
-                  child: Form(
-                    key: _formKey,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Center(
-                          child: Text(
-                            l10n.createLocation,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 28,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 16),
-                        TextFormField(
-                          controller: _titleCtrl,
-                          enabled: !state.isBusy,
-                          decoration: InputDecoration(
-                            labelText: l10n.enterTitle,
-                            border: const OutlineInputBorder(),
-                          ),
-                          validator: (v) => (v == null || v.isEmpty)
-                              ? l10n.titleNotEmpty
-                              : null,
-                        ),
-                        const SizedBox(height: 16),
-                        TextFormField(
-                          controller: _descriptionCtrl,
-                          enabled: !state.isBusy,
-                          maxLines: 3,
-                          decoration: InputDecoration(
-                            labelText: l10n.enterDescription,
-                            border: const OutlineInputBorder(),
-                          ),
-                          validator: (v) => (v == null || v.isEmpty)
-                              ? l10n.missingDescription
-                              : null,
-                        ),
-                        const SizedBox(height: 16),
-                        TextFormField(
-                          controller: _addressCtrl,
-                          enabled: !state.isBusy,
-                          decoration: InputDecoration(
-                            labelText: l10n.enterAddress,
-                            border: const OutlineInputBorder(),
-                            suffixIcon: IconButton(
-                              tooltip: l10n.resetAddress,
-                              icon: const Icon(Icons.undo),
-                              onPressed: () => _addressCtrl.text =
-                                  state.initialAddress ?? '',
-                            ),
-                          ),
-                          validator: (v) => (v == null || v.isEmpty)
-                              ? l10n.missingAddress
-                              : null,
-                        ),
-                        const SizedBox(height: 16),
-                        _DateRow(
-                          label: state.startDateTime == null
-                              ? l10n.noChosedStartdate
-                              : l10n.displayStartdate(
-                                  _format(state.startDateTime!),
-                                ),
-                          buttonLabel: l10n.chooseStartdate,
-                          enabled: !state.isBusy,
-                          onPick: () => _pickDateTime(
-                            state.startDateTime,
-                            (dt) => context.read<LocationCreateBloc>().add(
-                              LocationStartDateChanged(dt),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 16),
-                        _DateRow(
-                          label: state.endDateTime == null
-                              ? l10n.noChosedEnddate
-                              : l10n.displayEnddate(
-                                  _format(state.endDateTime!),
-                                ),
-                          buttonLabel: l10n.chooseEnddate,
-                          enabled: !state.isBusy,
-                          onPick: () => _pickDateTime(
-                            state.endDateTime,
-                            (dt) => context.read<LocationCreateBloc>().add(
-                              LocationEndDateChanged(dt),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 16),
-                        if (state.failure != null)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 16),
+            );
+            context.go(RouteConfig.mapUrl);
+          }
+        },
+        builder: (context, state) {
+          return Stack(
+            children: [
+              SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(
+                  16,
+                  16,
+                  16,
+                  AppConfig.maxNavigationDockBarHeight,
+                ),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxWidth: AppConfig.maxAppWidth,
+                    ),
+                    child: Form(
+                      key: _formKey,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Center(
                             child: Text(
-                              state.failure!.localizedMessage(l10n),
-                              style: const TextStyle(color: Colors.red),
+                              l10n.createLocation,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 28,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
-                        Text(
-                          l10n.images,
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                        const SizedBox(height: 8),
-                        _ImageList(
-                          images: state.images,
-                          enabled: !state.isBusy,
-                        ),
-                        const SizedBox(height: 8),
-                        OutlinedButton.icon(
-                          onPressed: (state.isBusy || state.isProcessingImage)
-                              ? null
-                              : _pickImage,
-                          icon: state.isProcessingImage
-                              ? const SizedBox(
-                                  width: 18,
-                                  height: 18,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
+                          const SizedBox(height: 16),
+                          TextFormField(
+                            controller: _titleCtrl,
+                            enabled: !state.isBusy,
+                            decoration: InputDecoration(
+                              labelText: l10n.enterTitle,
+                              border: const OutlineInputBorder(),
+                            ),
+                            validator: (v) => (v == null || v.isEmpty)
+                                ? l10n.titleNotEmpty
+                                : null,
+                          ),
+                          const SizedBox(height: 16),
+                          TextFormField(
+                            controller: _descriptionCtrl,
+                            enabled: !state.isBusy,
+                            maxLines: 3,
+                            decoration: InputDecoration(
+                              labelText: l10n.enterDescription,
+                              border: const OutlineInputBorder(),
+                            ),
+                            validator: (v) => (v == null || v.isEmpty)
+                                ? l10n.missingDescription
+                                : null,
+                          ),
+                          const SizedBox(height: 16),
+                          TextFormField(
+                            controller: _addressCtrl,
+                            enabled: !state.isBusy,
+                            decoration: InputDecoration(
+                              labelText: l10n.enterAddress,
+                              border: const OutlineInputBorder(),
+                              suffixIcon: IconButton(
+                                tooltip: l10n.resetAddress,
+                                icon: const Icon(Icons.undo),
+                                onPressed: () => _addressCtrl.text =
+                                    state.initialAddress ?? '',
+                              ),
+                            ),
+                            validator: (v) => (v == null || v.isEmpty)
+                                ? l10n.missingAddress
+                                : null,
+                          ),
+                          const SizedBox(height: 16),
+                          _DateRow(
+                            label: state.startDateTime == null
+                                ? l10n.noChosedStartdate
+                                : l10n.displayStartdate(
+                                    _format(state.startDateTime!),
                                   ),
-                                )
-                              : const Icon(Icons.add_a_photo),
-                          label: Text(l10n.addImage),
-                        ),
-                        const SizedBox(height: 16),
-                        PositionPicker(
-                          position: state.position,
-                          enabled: true,
-                          onChanged: (position) => context
-                              .read<LocationCreateBloc>()
-                              .add(LocationPositionChanged(position)),
-                        ),
-                      ],
+                            buttonLabel: l10n.chooseStartdate,
+                            enabled: !state.isBusy,
+                            onPick: () => _pickDateTime(
+                              state.startDateTime,
+                              (dt) => context.read<LocationCreateBloc>().add(
+                                LocationStartDateChanged(dt),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          _DateRow(
+                            label: state.endDateTime == null
+                                ? l10n.noChosedEnddate
+                                : l10n.displayEnddate(
+                                    _format(state.endDateTime!),
+                                  ),
+                            buttonLabel: l10n.chooseEnddate,
+                            enabled: !state.isBusy,
+                            onPick: () => _pickDateTime(
+                              state.endDateTime,
+                              (dt) => context.read<LocationCreateBloc>().add(
+                                LocationEndDateChanged(dt),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          if (state.failure != null)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 16),
+                              child: Text(
+                                state.failure!.localizedMessage(l10n),
+                                style: const TextStyle(color: Colors.red),
+                              ),
+                            ),
+                          Text(
+                            l10n.images,
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: 8),
+                          _ImageList(
+                            images: state.images,
+                            enabled: !state.isBusy,
+                          ),
+                          const SizedBox(height: 8),
+                          OutlinedButton.icon(
+                            onPressed: (state.isBusy || state.isProcessingImage)
+                                ? null
+                                : _pickImage,
+                            icon: state.isProcessingImage
+                                ? const SizedBox(
+                                    width: 18,
+                                    height: 18,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                    ),
+                                  )
+                                : const Icon(Icons.add_a_photo),
+                            label: Text(l10n.addImage),
+                          ),
+                          const SizedBox(height: 16),
+                          PositionPicker(
+                            position: state.position,
+                            enabled: true,
+                            onChanged: (position) => context
+                                .read<LocationCreateBloc>()
+                                .add(LocationPositionChanged(position)),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-          ],
-        );
-      },
+            ],
+          );
+        },
+      ),
     );
   }
 

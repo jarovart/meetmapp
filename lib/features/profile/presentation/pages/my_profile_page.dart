@@ -1,7 +1,7 @@
 import 'package:casttime/features/profile/presentation/cubit/my_profile_cubit.dart';
 import 'package:casttime/features/profile/presentation/cubit/my_profile_state.dart';
 import 'package:casttime/features/profile/presentation/widgets/user_profile_body.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class MyProfilePage extends StatefulWidget {

@@ -11,7 +11,7 @@ import 'package:casttime/features/location/domain/serviceinterface/location_serv
 import 'package:casttime/features/location/presentation/bloc/location_create_event.dart';
 import 'package:casttime/features/location/presentation/bloc/location_create_state.dart';
 import 'package:casttime/features/map/presentation/util/debouncer.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:latlong2/latlong.dart';

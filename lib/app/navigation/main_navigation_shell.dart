@@ -3,7 +3,7 @@ import 'package:casttime/app/presentation/banner/appbottom_banner.dart';
 import 'package:casttime/app/presentation/cubit/app_busy_cubit.dart';
 import 'package:casttime/app/presentation/cubit/app_busy_state.dart';
 import 'package:casttime/app/presentation/widget/upload_overlay_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -44,11 +44,12 @@ class MainNavigationShell extends StatelessWidget {
                 borderRadius: BorderRadius.circular(30),
                 border: Border.all(color: colors.outlineVariant),
                 boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.16),
-                    blurRadius: 24,
-                    offset: const Offset(0, 10),
-                  ),
+                  if (Theme.of(context).brightness != Brightness.dark)
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.16),
+                      blurRadius: 24,
+                      offset: const Offset(0, 10),
+                    ),
                 ],
               ),
               child: Column(

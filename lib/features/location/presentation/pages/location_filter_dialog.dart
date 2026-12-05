@@ -7,7 +7,7 @@ import 'package:casttime/features/location/presentation/bloc/location_list_event
 import 'package:casttime/features/location/presentation/bloc/place_suggestion_cubit.dart';
 import 'package:casttime/features/location/presentation/bloc/place_suggestion_state.dart';
 import 'package:casttime/features/location/presentation/pages/widget/filter_button.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:latlong2/latlong.dart';

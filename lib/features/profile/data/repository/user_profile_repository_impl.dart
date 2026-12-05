@@ -11,7 +11,7 @@ import 'package:casttime/features/profile/data/dto/mapper/user_slice_dto_mapper.
 import 'package:casttime/features/profile/domain/model/profile_update.dart';
 import 'package:casttime/features/profile/domain/model/user_profile.dart';
 import 'package:casttime/features/profile/domain/repository/user_profile_repository.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:injectable/injectable.dart';
 
 @LazySingleton(as: UserProfileRepository)

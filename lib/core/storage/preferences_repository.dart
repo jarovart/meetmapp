@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:casttime/app/theme/appdesign.dart';
 import 'package:casttime/features/setting/domain/model/app_settings.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

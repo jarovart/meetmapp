@@ -13,7 +13,7 @@ import 'package:casttime/features/profile/presentation/cubit/my_profile_cubit.da
 import 'package:casttime/features/setting/domain/model/app_settings.dart';
 import 'package:casttime/features/setting/presentation/cubit/app_settings_cubit.dart';
 import 'package:casttime/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CasttimeApp extends StatelessWidget {

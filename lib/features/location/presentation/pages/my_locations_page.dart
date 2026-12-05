@@ -8,7 +8,7 @@ import 'package:casttime/features/location/presentation/bloc/my_locations_bloc.d
 import 'package:casttime/features/location/presentation/bloc/my_locations_event.dart';
 import 'package:casttime/features/location/presentation/bloc/my_locations_state.dart';
 import 'package:casttime/features/location/presentation/widgets/my_location_card_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 

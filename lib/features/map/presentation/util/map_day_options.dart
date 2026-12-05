@@ -1,5 +1,5 @@
 import 'package:casttime/app/localization/l10n_extension.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 List<String> getDayOptionLabels(BuildContext context) {
   final l10n = context.l10n;

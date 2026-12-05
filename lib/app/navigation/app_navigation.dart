@@ -1,5 +1,6 @@
 import 'package:casttime/app/localization/l10n_extension.dart';
 import 'package:casttime/app/navigation/model/nav_destination.dart';
+import 'package:casttime/app/navigation/model/nav_ids.dart';
 import 'package:casttime/app/navigation/util/route_config.dart';
 import 'package:casttime/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:casttime/features/auth/presentation/pages/profile_nav_icon.dart';
@@ -8,39 +9,14 @@ import 'package:casttime/features/location/presentation/bloc/my_locations_event.
 import 'package:casttime/features/map/presentation/bloc/map_bloc.dart';
 import 'package:casttime/features/map/presentation/bloc/map_event.dart';
 import 'package:casttime/features/map/presentation/widgets/mapslider/map_slider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 abstract final class AppNavigation {
-  static List<NavDestination> _editActions({
-    required NavAction onCancel,
-    required NavAction onReset,
-    required NavAction onSave,
-  }) => [
-    NavDestination(
-      id: 'cancel',
-      labelBuilder: (l10n) => l10n.returnTitle,
-      icon: Icons.close,
-      onSelected: onCancel,
-    ),
-    NavDestination(
-      id: 'reset',
-      labelBuilder: (l10n) => l10n.reset,
-      icon: Icons.restart_alt,
-      onSelected: onReset,
-    ),
-    NavDestination(
-      id: 'save',
-      labelBuilder: (l10n) => l10n.save,
-      icon: Icons.check,
-      onSelected: onSave,
-    ),
-  ];
-
   static final List<NavDestination> destinations = [
     NavDestination(
-      id: 'map',
+      id: NavIds.map,
       labelBuilder: (l10n) => l10n.mapTitle,
       icon: Icons.map_outlined,
       selectedIcon: Icons.map,
@@ -50,7 +26,7 @@ abstract final class AppNavigation {
       extraContent: (context) => const MapSlider(),
     ),
     NavDestination(
-      id: 'forYou',
+      id: NavIds.forYou,
       labelBuilder: (l10n) => l10n.forYouTitle,
       icon: Icons.explore_outlined,
       selectedIcon: Icons.explore,
@@ -59,7 +35,7 @@ abstract final class AppNavigation {
       branchIndex: 1,
     ),
     NavDestination(
-      id: 'create',
+      id: NavIds.create,
       labelBuilder: (l10n) => l10n.createTitle,
       icon: Icons.add_circle_outline,
       selectedIcon: Icons.add_circle,
@@ -80,18 +56,18 @@ abstract final class AppNavigation {
       usesEditBar: true,
     ),
     NavDestination(
-      id: 'myLocations',
+      id: NavIds.myLocations,
       labelBuilder: (l10n) => l10n.myLocationsTitle,
       icon: Icons.location_on_outlined,
       selectedIcon: Icons.location_on,
-      routePath: '/my-locations',
+      routePath: RouteConfig.myLocationsUrl,
       branchIndex: 3,
       requiresAuth: true,
       onSelected: _reloadMyLocations,
       onReselected: _reloadMyLocations,
     ),
     NavDestination(
-      id: 'profile',
+      id: NavIds.profile,
       labelBuilder: (l10n) => l10n.myProfileTitle,
       icon: Icons.person_outline,
       selectedIcon: Icons.person,
@@ -101,7 +77,7 @@ abstract final class AppNavigation {
       requiresAuth: true,
       children: [
         NavDestination(
-          id: 'login',
+          id: NavIds.logout,
           labelBuilder: (l10n) => l10n.logout,
           icon: Icons.logout,
           //routePath: RouteConfig.loginUrl,
@@ -109,19 +85,19 @@ abstract final class AppNavigation {
           visibleWhen: _loggedIn,
         ),
         NavDestination(
-          id: 'info',
+          id: NavIds.info,
           labelBuilder: (l10n) => l10n.info,
           icon: Icons.info_outline,
           routePath: RouteConfig.infoUrl,
         ),
         NavDestination(
-          id: 'support',
+          id: NavIds.support,
           labelBuilder: (l10n) => l10n.support,
           icon: Icons.support_agent_outlined,
           routePath: RouteConfig.supportUrl,
         ),
         NavDestination(
-          id: 'friends',
+          id: NavIds.friends,
           labelBuilder: (l10n) => l10n.users,
           icon: Icons.people_outline,
           routePath: RouteConfig.userListUrl,
@@ -129,13 +105,13 @@ abstract final class AppNavigation {
           requiresAuth: true,
         ),
         NavDestination(
-          id: 'settings',
+          id: NavIds.settings,
           labelBuilder: (l10n) => l10n.settings,
           icon: Icons.settings_outlined,
           routePath: RouteConfig.settingsUrl,
         ),
         NavDestination(
-          id: 'edit',
+          id: NavIds.profileEdit,
           labelBuilder: (l10n) => l10n.editProfile,
           icon: Icons.edit_outlined,
           routePath: RouteConfig.editProfileUrl,

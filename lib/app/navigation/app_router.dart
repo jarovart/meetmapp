@@ -24,7 +24,7 @@ import 'package:casttime/features/profile/presentation/pages/profile_page.dart';
 import 'package:casttime/features/profile/presentation/pages/user_list_page.dart';
 import 'package:casttime/features/setting/presentation/page/settings_page.dart';
 import 'package:casttime/features/support/presentation/support_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 
@@ -123,7 +123,7 @@ final appRouter = GoRouter(
           navigatorKey: _myLocationsNavigatorKey,
           routes: [
             GoRoute(
-              path: '/my-locations',
+              path: RouteConfig.myLocationsUrl,
               builder: (_, __) => const MyLocationsPage(),
             ),
           ],

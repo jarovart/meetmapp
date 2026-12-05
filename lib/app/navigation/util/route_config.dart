@@ -4,6 +4,7 @@ class RouteConfig {
   static const String locationListUrl = "/locationlist";
   static const String locationUrl = "/location/:locationId";
   static const String createLocationUrl = "/createLocation";
+  static const String myLocationsUrl = "/my-locations";
   static const String userListUrl = "/userlist";
   static const String profileUrl = "/profile/:username";
   static const String myProfileUrl = "/myprofile";

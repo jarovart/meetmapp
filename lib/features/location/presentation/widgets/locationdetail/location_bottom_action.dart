@@ -1,6 +1,6 @@
 import 'package:casttime/app/localization/l10n_extension.dart';
 import 'package:casttime/features/auth/presentation/cubit/auth_cubit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class LocationBottomActions extends StatelessWidget {

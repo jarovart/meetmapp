@@ -1,6 +1,6 @@
 import 'package:casttime/app/localization/l10n_extension.dart';
 import 'package:casttime/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 typedef NavAction = void Function(BuildContext context);
 typedef NavLabel = String Function(AppLocalizations l10n);
@@ -66,7 +66,7 @@ class NavDestination {
   bool isVisible(NavContext ctx) => visibleWhen?.call(ctx) ?? true;
 
   bool matches(String location) {
-    final candidates = [if (routePath != null) routePath!, ...extraMatchPaths];
+    final candidates = [?routePath, ...extraMatchPaths];
     return candidates.any((p) => location == p || location.startsWith('$p/'));
   }
 }

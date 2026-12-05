@@ -3,7 +3,7 @@ import 'package:casttime/app/localization/l10n_extension.dart';
 import 'package:casttime/app/presentation/banner/appbanner_cubit.dart';
 import 'package:casttime/app/presentation/banner/appbanner_state.dart';
 import 'package:casttime/core/failure/app_failure.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AppBottomBanner extends StatelessWidget {

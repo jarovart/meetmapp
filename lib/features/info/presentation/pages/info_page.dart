@@ -6,7 +6,7 @@ import 'package:casttime/features/info/presentation/bloc/info_event.dart';
 import 'package:casttime/features/info/presentation/pages/widgets/about_card_widget.dart';
 import 'package:casttime/features/info/presentation/pages/widgets/homepage_card_widget.dart';
 import 'package:casttime/features/info/presentation/pages/widgets/status_card_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class InfoPage extends StatelessWidget {

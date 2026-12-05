@@ -2,7 +2,7 @@ import 'package:casttime/app/di/injection.dart';
 import 'package:casttime/core/storage/token_storage.dart';
 import 'package:casttime/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:injectable/injectable.dart';
 
 @lazySingleton

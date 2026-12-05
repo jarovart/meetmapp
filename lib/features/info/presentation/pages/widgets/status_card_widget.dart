@@ -3,7 +3,7 @@ import 'package:casttime/app/localization/l10n_extension.dart';
 import 'package:casttime/app/presentation/util/load_status.dart';
 import 'package:casttime/features/info/presentation/bloc/info_bloc.dart';
 import 'package:casttime/features/info/presentation/bloc/info_state.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class StatusCard extends StatelessWidget {

@@ -5,7 +5,7 @@ import 'package:casttime/features/setting/presentation/bloc/settings_form_bloc.d
 import 'package:casttime/features/setting/presentation/bloc/settings_form_event.dart';
 import 'package:casttime/features/setting/presentation/page/widget/design_tile.dart';
 import 'package:casttime/features/setting/presentation/page/widget/info_card.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class DesignCard extends StatelessWidget {

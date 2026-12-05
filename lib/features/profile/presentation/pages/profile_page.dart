@@ -4,7 +4,7 @@ import 'package:casttime/features/profile/presentation/bloc/user_profile_bloc.da
 import 'package:casttime/features/profile/presentation/bloc/user_profile_event.dart';
 import 'package:casttime/features/profile/presentation/bloc/user_profile_state.dart';
 import 'package:casttime/features/profile/presentation/widgets/user_profile_body.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ProfilePage extends StatelessWidget {

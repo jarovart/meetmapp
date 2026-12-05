@@ -9,7 +9,7 @@ import 'package:casttime/features/setting/presentation/bloc/settings_form_state.
 import 'package:casttime/features/setting/presentation/page/widget/design_card.dart';
 import 'package:casttime/features/setting/presentation/page/widget/language_card.dart';
 import 'package:casttime/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SettingsPage extends StatelessWidget {
