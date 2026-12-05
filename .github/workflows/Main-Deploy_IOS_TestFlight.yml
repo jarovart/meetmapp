@@ -23,9 +23,8 @@ jobs:
         run: |
           flutter clean
           flutter pub get
-          cd ios
-          pod install
-          cd ..
+          flutter build ios --config-only --no-codesign
+          cd ios && pod install
 
       - name: Decode signing files
         run: |
@@ -96,12 +95,12 @@ jobs:
           gem install xcodeproj --no-document
           ruby scripts/add_localizations.rb
 
-      - name: Verify localizations
-        run: ls -la build/ios/iphoneos/Runner.app/de.lproj/ || echo "de.lproj fehlt"
-
       - name: Flutter build iOS without codesign
         run: |
           flutter build ios --release --no-codesign --dart-define=API_URL=https://casttime4.me
+          
+      - name: Verify localizations
+        run: ls -la build/ios/iphoneos/Runner.app/de.lproj/ || echo "de.lproj fehlt"
 
       - name: Show Flutter build version
         run: |
