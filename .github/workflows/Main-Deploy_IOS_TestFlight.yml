@@ -91,6 +91,14 @@ jobs:
       - name: Show signing identities
         run: security find-identity -v -p codesigning
 
+      - name: Add iOS localizations    
+        run: |
+          gem install xcodeproj --no-document
+          ruby scripts/add_localizations.rb
+
+      - name: Verify localizations
+        run: ls -la build/ios/iphoneos/Runner.app/de.lproj/ || echo "de.lproj fehlt"
+
       - name: Flutter build iOS without codesign
         run: |
           flutter build ios --release --no-codesign --dart-define=API_URL=https://casttime4.me
