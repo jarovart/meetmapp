@@ -641,4 +641,112 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get messageFailed => 'Message could not be sent.';
+
+  @override
+  String get errorForbidden => 'This action is not allowed.';
+
+  @override
+  String get searchNoLocationsTitle => 'No locations found';
+
+  @override
+  String get searchNoLocationsDescription => 'Try a different search term.';
+
+  @override
+  String get designLightBlack => 'Light Black';
+
+  @override
+  String get designLightRose => 'Light Rose';
+
+  @override
+  String get designLightWine => 'Light Wine';
+
+  @override
+  String get designDarkGold => 'Dark Gold';
+
+  @override
+  String get designDarkPink => 'Dark Pink';
+
+  @override
+  String get designDefault => 'system design';
+
+  @override
+  String get errorLocationTimeout => 'The location request timed out.';
+
+  @override
+  String get errorLocationPermissionDenied => 'Location permission was denied.';
+
+  @override
+  String get errorLocationPermissionDeniedForever =>
+      'Location permission was permanently denied.';
+
+  @override
+  String get errorLocationServiceDisabled => 'Location services are disabled.';
+
+  @override
+  String errorCooldown(Object waitSeconds) {
+    return 'Please wait $waitSeconds seconds before trying again.';
+  }
+
+  @override
+  String get registrationSuccessful => 'Registration was successful!';
+
+  @override
+  String verificationMailSentTo(Object email) {
+    return 'Verification e-mail has been sent to $email.';
+  }
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get forgotPasswordHint =>
+      'Enter your email address. We\'ll send you a link to reset your password.';
+
+  @override
+  String get datesMissing => 'Dates are missing';
+
+  @override
+  String get noImagesYet => 'No images available';
+
+  @override
+  String get savingLocation => 'Saving location...';
+
+  @override
+  String get uploadingImages => 'Uploading images...';
+
+  @override
+  String get settingThumbnail => 'Setting up thumbnail';
+
+  @override
+  String get geopositionMissing => 'geoposition of location is missing';
+
+  @override
+  String get mapTitle => 'Map';
+
+  @override
+  String get forYouTitle => 'For You';
+
+  @override
+  String get createTitle => 'Create';
+
+  @override
+  String get myLocationsTitle => 'My Locations';
+
+  @override
+  String get myProfileTitle => 'My Profile';
+
+  @override
+  String get returnTitle => 'Return';
+
+  @override
+  String get locationNotFound => 'Location not found.';
+
+  @override
+  String get noJoinedLocations => 'No pending events';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get logoutMessage => 'Do you want to log out?';
 }

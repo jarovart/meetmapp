@@ -1279,6 +1279,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Message could not be sent.'**
   String get messageFailed;
+
+  /// No description provided for @errorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'This action is not allowed.'**
+  String get errorForbidden;
+
+  /// No description provided for @searchNoLocationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No locations found'**
+  String get searchNoLocationsTitle;
+
+  /// No description provided for @searchNoLocationsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different search term.'**
+  String get searchNoLocationsDescription;
+
+  /// No description provided for @designLightBlack.
+  ///
+  /// In en, this message translates to:
+  /// **'Light Black'**
+  String get designLightBlack;
+
+  /// No description provided for @designLightRose.
+  ///
+  /// In en, this message translates to:
+  /// **'Light Rose'**
+  String get designLightRose;
+
+  /// No description provided for @designLightWine.
+  ///
+  /// In en, this message translates to:
+  /// **'Light Wine'**
+  String get designLightWine;
+
+  /// No description provided for @designDarkGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark Gold'**
+  String get designDarkGold;
+
+  /// No description provided for @designDarkPink.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark Pink'**
+  String get designDarkPink;
+
+  /// No description provided for @designDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'system design'**
+  String get designDefault;
+
+  /// No description provided for @errorLocationTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The location request timed out.'**
+  String get errorLocationTimeout;
+
+  /// No description provided for @errorLocationPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission was denied.'**
+  String get errorLocationPermissionDenied;
+
+  /// No description provided for @errorLocationPermissionDeniedForever.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission was permanently denied.'**
+  String get errorLocationPermissionDeniedForever;
+
+  /// No description provided for @errorLocationServiceDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Location services are disabled.'**
+  String get errorLocationServiceDisabled;
+
+  /// No description provided for @errorCooldown.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait {waitSeconds} seconds before trying again.'**
+  String errorCooldown(Object waitSeconds);
+
+  /// No description provided for @registrationSuccessful.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration was successful!'**
+  String get registrationSuccessful;
+
+  /// No description provided for @verificationMailSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification e-mail has been sent to {email}.'**
+  String verificationMailSentTo(Object email);
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// Hint text on the forgot password page
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email address. We\'ll send you a link to reset your password.'**
+  String get forgotPasswordHint;
+
+  /// No description provided for @datesMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates are missing'**
+  String get datesMissing;
+
+  /// No description provided for @noImagesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No images available'**
+  String get noImagesYet;
+
+  /// No description provided for @savingLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving location...'**
+  String get savingLocation;
+
+  /// No description provided for @uploadingImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading images...'**
+  String get uploadingImages;
+
+  /// No description provided for @settingThumbnail.
+  ///
+  /// In en, this message translates to:
+  /// **'Setting up thumbnail'**
+  String get settingThumbnail;
+
+  /// No description provided for @geopositionMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'geoposition of location is missing'**
+  String get geopositionMissing;
+
+  /// No description provided for @mapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get mapTitle;
+
+  /// No description provided for @forYouTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'For You'**
+  String get forYouTitle;
+
+  /// No description provided for @createTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get createTitle;
+
+  /// No description provided for @myLocationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Locations'**
+  String get myLocationsTitle;
+
+  /// No description provided for @myProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Profile'**
+  String get myProfileTitle;
+
+  /// No description provided for @returnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Return'**
+  String get returnTitle;
+
+  /// No description provided for @locationNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Location not found.'**
+  String get locationNotFound;
+
+  /// No description provided for @noJoinedLocations.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending events'**
+  String get noJoinedLocations;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @logoutMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to log out?'**
+  String get logoutMessage;
 }
 
 class _AppLocalizationsDelegate

@@ -478,7 +478,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get noDescriptionAvailable => 'Keine Beschreibung vorhanden.';
 
   @override
-  String get enterNameSearch => 'Please enter a name in the search bar.';
+  String get enterNameSearch => 'Bitte einen Namen in der Suche eingeben.';
 
   @override
   String get reload => 'Neu laden';
@@ -534,12 +534,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get noGpsAndNoFilterLocation => 'Keine GPS-Positionen verfügbar.';
 
   @override
-  String get errorCallLocations =>
-      'Fehler beim Abrufen der weiteren Locations.';
+  String get errorCallLocations => 'Fehler beim Abrufen der Locations.';
 
   @override
   String get errorCallMoreLocations =>
-      'Error occurs while retrieving more locations.';
+      'Fehler beim Abrufen der weiteren Locations.';
 
   @override
   String get errorLogin => 'Fehler beim Einloggen.';
@@ -650,4 +649,115 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get messageFailed => 'Nachricht konnte nicht gesendet werden.';
+
+  @override
+  String get errorForbidden => 'Diese Aktion ist nicht erlaubt.';
+
+  @override
+  String get searchNoLocationsTitle => 'Keine Locations gefunden';
+
+  @override
+  String get searchNoLocationsDescription =>
+      'Versuche einen anderen Suchbegriff.';
+
+  @override
+  String get designLightBlack => 'Light Black';
+
+  @override
+  String get designLightRose => 'Light Rose';
+
+  @override
+  String get designLightWine => 'Light Wine';
+
+  @override
+  String get designDarkGold => 'Dark Gold';
+
+  @override
+  String get designDarkPink => 'Dark Pink';
+
+  @override
+  String get designDefault => 'System Design';
+
+  @override
+  String get errorLocationTimeout => 'Die Standortabfrage dauert zu lange.';
+
+  @override
+  String get errorLocationPermissionDenied =>
+      'Die Standortberechtigung wurde verweigert.';
+
+  @override
+  String get errorLocationPermissionDeniedForever =>
+      'Die Standortberechtigung wurde dauerhaft verweigert.';
+
+  @override
+  String get errorLocationServiceDisabled =>
+      'Die Standortdienste sind deaktiviert.';
+
+  @override
+  String errorCooldown(Object waitSeconds) {
+    return 'Bitte warte $waitSeconds Sekunden, bevor du es erneut versuchst.';
+  }
+
+  @override
+  String get registrationSuccessful => 'Registration war erfolgreich!';
+
+  @override
+  String verificationMailSentTo(Object email) {
+    return 'Die E-Mail zur Verifikation wurde an $email gesendet.';
+  }
+
+  @override
+  String get retry => 'Wiederholen';
+
+  @override
+  String get forgotPasswordHint =>
+      'Gib deine E-Mail-Adresse ein. Wir senden dir einen Link, mit dem du dein Passwort zurücksetzen kannst.';
+
+  @override
+  String get datesMissing => 'Die Daten und Uhrzeiten fehlen';
+
+  @override
+  String get noImagesYet => 'Keine Fotos verfügbar';
+
+  @override
+  String get savingLocation => 'Location speichern...';
+
+  @override
+  String get uploadingImages => 'Bilder werden hochgeladen...';
+
+  @override
+  String get settingThumbnail => 'Profilfoto hinzufügen';
+
+  @override
+  String get geopositionMissing => 'Position der Location fehlt';
+
+  @override
+  String get mapTitle => 'Map';
+
+  @override
+  String get forYouTitle => 'For You';
+
+  @override
+  String get createTitle => 'Create';
+
+  @override
+  String get myLocationsTitle => 'Meine Locations';
+
+  @override
+  String get myProfileTitle => 'Mein Profil';
+
+  @override
+  String get returnTitle => 'Zurück';
+
+  @override
+  String get locationNotFound => 'Location konnte nicht gefunden werden.';
+
+  @override
+  String get noJoinedLocations => 'Keine ausstehenden Locations';
+
+  @override
+  String get cancel => 'Abbrechen';
+
+  @override
+  String get logoutMessage => 'Möchtest du dich abmelden?';
 }

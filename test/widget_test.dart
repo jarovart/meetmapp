@@ -8,12 +8,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:casttime/main.dart';
+import 'package:casttime/app/app.dart';
 
 void main() {
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(MainApplication(setting: null));
+    await tester.pumpWidget(CasttimeApp());
 
     // Verify that our counter starts at 0.
     expect(find.text('0'), findsOneWidget);
