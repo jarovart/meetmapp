@@ -1,5 +1,4 @@
 import 'package:casttime/app/config/app_config.dart';
-import 'package:casttime/app/di/injection.dart';
 import 'package:casttime/app/localization/app_failure_localization.dart';
 import 'package:casttime/app/localization/l10n_extension.dart';
 import 'package:casttime/app/navigation/util/route_config.dart';
@@ -13,16 +12,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-class MyLocationsPage extends StatelessWidget {
+class MyLocationsPage extends StatefulWidget {
   const MyLocationsPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => getIt<MyLocationsBloc>()..add(MyLocationsRequested()),
-      child: const _MyLocationsView(),
-    );
+  State<MyLocationsPage> createState() => _MyLocationsPageState();
+}
+
+class _MyLocationsPageState extends State<MyLocationsPage> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final bloc = context.read<MyLocationsBloc>();
+      if (bloc.state.locations.isEmpty) bloc.add(MyLocationsRequested());
+    });
   }
+
+  @override
+  Widget build(BuildContext context) => const _MyLocationsView();
 }
 
 class _MyLocationsView extends StatelessWidget {
@@ -119,9 +127,9 @@ class _MyLocationsBody extends StatelessWidget {
                       extra: location,
                     ),
                     onLikeTap: () =>
-                        bloc.add(MyLocationLikeToggled(location.id)),
+                        bloc.add(MyLocationsLikeToggled(location.id)),
                     onJoinTap: () =>
-                        bloc.add(MyLocationJoinToggled(location.id)),
+                        bloc.add(MyLocationsJoinToggled(location.id)),
                   ),
                 ),
               ),

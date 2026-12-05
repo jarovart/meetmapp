@@ -27,6 +27,7 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
   @override
   Widget build(BuildContext context) {
     List<String> imageUrls = widget.imageUrls;
+    if (imageUrls.isEmpty) return const SizedBox.shrink();
     bool dragHandle = widget.dragHandle;
 
     if (!dragHandle && !isMobile()) {

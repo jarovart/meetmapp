@@ -35,7 +35,7 @@ class LocationServiceImpl implements LocationService {
   Stream<LatLng> watchCurrentPosition() {
     return Geolocator.getPositionStream(
       locationSettings: const LocationSettings(
-        accuracy: LocationAccuracy.high,
+        accuracy: LocationAccuracy.low,
         distanceFilter: 10, // erst ab 10m Bewegung ein neues Event
       ),
     ).map((p) => LatLng(p.latitude, p.longitude));
@@ -51,7 +51,7 @@ class LocationServiceImpl implements LocationService {
     try {
       final position = await Geolocator.getCurrentPosition(
         locationSettings: LocationSettings(
-          accuracy: kIsWeb ? LocationAccuracy.medium : LocationAccuracy.high,
+          accuracy: LocationAccuracy.low,
           timeLimit: const Duration(seconds: 25),
         ),
       );

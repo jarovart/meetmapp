@@ -743,4 +743,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noJoinedLocations => 'No pending events';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get logoutMessage => 'Do you want to log out?';
 }

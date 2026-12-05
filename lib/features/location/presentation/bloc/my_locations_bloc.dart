@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:casttime/app/presentation/util/load_status.dart';
 import 'package:casttime/core/result/app_result.dart';
 import 'package:casttime/core/result/paged_result.dart';
 import 'package:casttime/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:casttime/features/auth/presentation/cubit/auth_state.dart';
 import 'package:casttime/features/location/domain/model/location.dart';
 import 'package:casttime/features/location/domain/repositoryinterface/location_repository.dart';
 import 'package:casttime/features/location/presentation/bloc/my_locations_event.dart';
@@ -10,19 +13,24 @@ import 'package:casttime/features/map/presentation/util/debouncer.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
-@injectable
+@lazySingleton
 class MyLocationsBloc extends Bloc<MyLocationsEvent, MyLocationsState> {
   MyLocationsBloc(this._repository, this._authCubit)
     : super(const MyLocationsState()) {
+    _authSubscription = _authCubit.stream.listen((auth) {
+      if (!auth.isLoggedIn) add(MyLocationsCleared());
+    });
     on<MyLocationsRequested>(_onRequested);
     on<MyLocationsLoadMoreRequested>(_onLoadMoreRequested);
-    on<MyLocationLikeToggled>(_onLikeToggled);
-    on<MyLocationJoinToggled>(_onJoinToggled);
-    on<MyLocationLikeSynced>(_onLikeSynced);
-    on<MyLocationJoinSynced>(_onJoinSynced);
+    on<MyLocationsLikeToggled>(_onLikeToggled);
+    on<MyLocationsJoinToggled>(_onJoinToggled);
+    on<MyLocationsLikeSynced>(_onLikeSynced);
+    on<MyLocationsJoinSynced>(_onJoinSynced);
+    on<MyLocationsCleared>(_onCleared);
   }
 
   final LocationRepository _repository;
+  late final StreamSubscription<AuthState> _authSubscription;
   final AuthCubit _authCubit;
 
   final _likeDebouncer = Debouncer(delay: const Duration(milliseconds: 500));
@@ -43,6 +51,7 @@ class MyLocationsBloc extends Bloc<MyLocationsEvent, MyLocationsState> {
       username: username,
       page: 0,
     );
+    if (isClosed) return;
 
     switch (result) {
       case Success<PagedResult<Location>>(:final data):
@@ -85,6 +94,7 @@ class MyLocationsBloc extends Bloc<MyLocationsEvent, MyLocationsState> {
       username: username,
       page: nextPage,
     );
+    if (isClosed) return;
 
     switch (result) {
       case Success<PagedResult<Location>>(:final data):
@@ -102,7 +112,7 @@ class MyLocationsBloc extends Bloc<MyLocationsEvent, MyLocationsState> {
   }
 
   void _onLikeToggled(
-    MyLocationLikeToggled event,
+    MyLocationsLikeToggled event,
     Emitter<MyLocationsState> emit,
   ) {
     final current = _find(event.locationId);
@@ -119,12 +129,12 @@ class MyLocationsBloc extends Bloc<MyLocationsEvent, MyLocationsState> {
     );
 
     _likeDebouncer.run(() {
-      if (!isClosed) add(MyLocationLikeSynced(event.locationId, next));
+      if (!isClosed) add(MyLocationsLikeSynced(event.locationId, next));
     });
   }
 
   Future<void> _onLikeSynced(
-    MyLocationLikeSynced event,
+    MyLocationsLikeSynced event,
     Emitter<MyLocationsState> emit,
   ) async {
     final result = event.liked
@@ -147,7 +157,7 @@ class MyLocationsBloc extends Bloc<MyLocationsEvent, MyLocationsState> {
   }
 
   void _onJoinToggled(
-    MyLocationJoinToggled event,
+    MyLocationsJoinToggled event,
     Emitter<MyLocationsState> emit,
   ) {
     final current = _find(event.locationId);
@@ -167,12 +177,12 @@ class MyLocationsBloc extends Bloc<MyLocationsEvent, MyLocationsState> {
     );
 
     _joinDebouncer.run(() {
-      if (!isClosed) add(MyLocationJoinSynced(event.locationId, next));
+      if (!isClosed) add(MyLocationsJoinSynced(event.locationId, next));
     });
   }
 
   Future<void> _onJoinSynced(
-    MyLocationJoinSynced event,
+    MyLocationsJoinSynced event,
     Emitter<MyLocationsState> emit,
   ) async {
     final result = event.joined
@@ -208,10 +218,20 @@ class MyLocationsBloc extends Bloc<MyLocationsEvent, MyLocationsState> {
     );
   }
 
+  Future<void> _onCleared(
+    MyLocationsCleared event,
+    Emitter<MyLocationsState> emit,
+  ) async {
+    emit(
+      state.copyWith(status: LoadStatus.success, locations: [], failure: null),
+    );
+  }
+
   @override
   Future<void> close() {
     _likeDebouncer.cancel();
     _joinDebouncer.cancel();
+    _authSubscription.cancel();
     return super.close();
   }
 }

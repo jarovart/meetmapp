@@ -45,12 +45,15 @@
 		<true/>
 		<key>UIApplicationSupportsIndirectInputEvents</key>
 		<true/>
-		<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-		<string>Casttime4me uses your location to show nearby events and allow you to create locations on the map.</string>
+		<key>CFBundleLocalizations</key>
+		<array>
+			<string>en</string>
+			<string>de</string>
+		</array>
 		<key>NSLocationWhenInUseUsageDescription</key>
 		<string>Casttime4me uses your location to show nearby events and allow you to create locations on the map.</string>
-		<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-		<string>Casttime4me uses your location to show nearby events and allow you to create locations on the map.</string>
+		<key>NSLocationDefaultAccuracyReduced</key>
+		<true/>
 		<key>NSPhotoLibraryUsageDescription</key>
 		<string>Casttime4me benötigt Zugriff auf deine Fotos, damit du ein Profilbild auswählen kannst.</string>
 		<key>NSCameraUsageDescription</key>

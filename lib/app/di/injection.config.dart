@@ -331,7 +331,7 @@ extension GetItInjectableX on _i174.GetIt {
         locationId,
       ),
     );
-    gh.factory<_i582.MyLocationsBloc>(
+    gh.lazySingleton<_i582.MyLocationsBloc>(
       () => _i582.MyLocationsBloc(
         gh<_i310.LocationRepository>(),
         gh<_i713.AuthCubit>(),

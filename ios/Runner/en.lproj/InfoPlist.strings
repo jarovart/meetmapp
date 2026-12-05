@@ -1,0 +1,4 @@
+"NSLocationWhenInUseUsageDescription" = "Casttime4me uses your location to show nearby events and to place new locations on the map.";
+"NSPhotoLibraryUsageDescription" = "Casttime4me needs access to your photos so you can choose a profile picture.";
+"NSCameraUsageDescription" = "Casttime4me needs access to your camera so you can take a profile picture.";
+"NSPhotoLibraryAddUsageDescription" = "Casttime4me needs access to your photos to save images.";

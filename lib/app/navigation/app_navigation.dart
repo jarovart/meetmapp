@@ -1,7 +1,10 @@
+import 'package:casttime/app/localization/l10n_extension.dart';
 import 'package:casttime/app/navigation/model/nav_destination.dart';
 import 'package:casttime/app/navigation/util/route_config.dart';
 import 'package:casttime/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:casttime/features/auth/presentation/pages/profile_nav_icon.dart';
+import 'package:casttime/features/location/presentation/bloc/my_locations_bloc.dart';
+import 'package:casttime/features/location/presentation/bloc/my_locations_event.dart';
 import 'package:casttime/features/map/presentation/bloc/map_bloc.dart';
 import 'package:casttime/features/map/presentation/bloc/map_event.dart';
 import 'package:casttime/features/map/presentation/widgets/mapslider/map_slider.dart';
@@ -84,6 +87,8 @@ abstract final class AppNavigation {
       routePath: '/my-locations',
       branchIndex: 3,
       requiresAuth: true,
+      onSelected: _reloadMyLocations,
+      onReselected: _reloadMyLocations,
     ),
     NavDestination(
       id: 'profile',
@@ -100,7 +105,7 @@ abstract final class AppNavigation {
           labelBuilder: (l10n) => l10n.logout,
           icon: Icons.logout,
           //routePath: RouteConfig.loginUrl,
-          onSelected: _logout,
+          onSelected: _confirmLogout,
           visibleWhen: _loggedIn,
         ),
         NavDestination(
@@ -162,10 +167,38 @@ abstract final class AppNavigation {
 
   static void _saveForm(BuildContext context) => debugPrint('save editprofile');
 
-  static void _logout(BuildContext context) {
+  static Future<void> _confirmLogout(BuildContext context) async {
+    final l10n = context.l10n;
+    final colors = Theme.of(context).colorScheme;
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.logout),
+        content: Text(l10n.logoutMessage),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: colors.error,
+              foregroundColor: colors.onError,
+            ),
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.logout),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed != true || !context.mounted) return;
     context.read<AuthCubit>().logout();
-    //context.go(RouteConfig.loginUrl);
   }
+
+  static void _reloadMyLocations(BuildContext context) =>
+      context.read<MyLocationsBloc>().add(MyLocationsRequested());
 
   // ── Ableitung aus der URL ──────────────────────────────
 

@@ -233,5 +233,7 @@
   "infoTitle": "Information",
   "returnTitle": "Zurück",
   "locationNotFound": "Location konnte nicht gefunden werden.",
-  "noJoinedLocations": "Keine ausstehenden Locations"
+  "noJoinedLocations": "Keine ausstehenden Locations",
+  "cancel": "Abbrechen",
+  "logoutMessage": "Möchtest du dich abmelden?"
 }

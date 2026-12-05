@@ -1471,6 +1471,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No pending events'**
   String get noJoinedLocations;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @logoutMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to log out?'**
+  String get logoutMessage;
 }
 
 class _AppLocalizationsDelegate

@@ -27,6 +27,7 @@ class MyProfileCubit extends Cubit<MyProfileState> {
     emit(state.copyWith(status: LoadStatus.loading, failure: null));
 
     final result = await _repository.fetchMyProfile();
+    if (isClosed) return;
     switch (result) {
       case Success<UserProfile>(:final data):
         emit(state.copyWith(status: LoadStatus.success, profile: data));

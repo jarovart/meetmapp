@@ -38,6 +38,8 @@ class LocationBloc extends Bloc<LocationEvent, LocationState> {
     emit(state.copyWith(status: LoadStatus.loading, clearFailure: true));
 
     final result = await _locationService.fetchFullLocation(event.id);
+    if (isClosed) return;
+
     switch (result) {
       case Success<Location>(:final data):
         emit(

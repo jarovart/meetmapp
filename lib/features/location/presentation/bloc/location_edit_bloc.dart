@@ -64,6 +64,7 @@ class LocationEditBloc extends Bloc<LocationEditEvent, LocationEditState> {
     emit(state.copyWith(status: LoadStatus.loading, failure: null));
 
     final result = await _repository.fetchFullLocation(_locationId);
+    if (isClosed) return;
     if (result case Failure<Location>(:final failure)) {
       emit(state.copyWith(status: LoadStatus.failure, failure: failure));
       return;
@@ -71,6 +72,7 @@ class LocationEditBloc extends Bloc<LocationEditEvent, LocationEditState> {
 
     final location = (result as Success<Location>).data;
     final images = await _imageLoader.loadExisting(location.images ?? const []);
+    if (isClosed) return;
 
     emit(_fromLocation(location, images).copyWith(status: LoadStatus.success));
   }
@@ -126,6 +128,7 @@ class LocationEditBloc extends Bloc<LocationEditEvent, LocationEditState> {
       );
 
       final result = await _repository.updateLocation(update);
+      if (isClosed) return;
       switch (result) {
         case Success<Location>():
           emit(state.copyWith(isSaving: false, isSaved: true));

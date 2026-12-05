@@ -210,8 +210,7 @@ String? _authGuard(BuildContext context, GoRouterState state) {
     return RouteConfig.getLoginUrlWithRedirect(state.uri.toString());
   }
   if (isLoggedIn && path == RouteConfig.loginUrl) {
-    return RouteConfig.getRedirectUrlFromLogin(state.uri) ??
-        RouteConfig.myProfileUrl;
+    return RouteConfig.myProfileUrl;
   }
   return null;
 }

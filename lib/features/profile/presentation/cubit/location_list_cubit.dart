@@ -24,6 +24,7 @@ class LocationListCubit extends Cubit<LocationListState> {
   Future<void> load() async {
     emit(state.copyWith(status: LoadStatus.loading));
     final result = await _fetch(page: 0);
+    if (isClosed) return;
 
     switch (result) {
       case Success<PagedResult<Location>>(:final data):
@@ -46,6 +47,7 @@ class LocationListCubit extends Cubit<LocationListState> {
     emit(state.copyWith(isLoadingMore: true));
     final nextPage = state.page + 1;
     final result = await _fetch(page: nextPage);
+    if (isClosed) return;
 
     switch (result) {
       case Success<PagedResult<Location>>(:final data):

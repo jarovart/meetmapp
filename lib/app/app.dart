@@ -7,6 +7,7 @@ import 'package:casttime/app/presentation/cubit/app_busy_cubit.dart';
 import 'package:casttime/app/presentation/cubit/edit_bar_cubit.dart';
 import 'package:casttime/app/theme/themedesign.dart';
 import 'package:casttime/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:casttime/features/location/presentation/bloc/my_locations_bloc.dart';
 import 'package:casttime/features/map/presentation/bloc/map_bloc.dart';
 import 'package:casttime/features/profile/presentation/cubit/my_profile_cubit.dart';
 import 'package:casttime/features/setting/domain/model/app_settings.dart';
@@ -30,6 +31,7 @@ class CasttimeApp extends StatelessWidget {
         BlocProvider<EditBarCubit>.value(value: getIt<EditBarCubit>()),
         BlocProvider.value(value: getIt<AppSettingsCubit>()..loadLocal()),
         BlocProvider.value(value: getIt<MyProfileCubit>()),
+        BlocProvider.value(value: getIt<MyLocationsBloc>()),
         BlocProvider<MapBloc>.value(value: getIt<MapBloc>()),
       ],
       child: BlocBuilder<AppSettingsCubit, AppSettings>(

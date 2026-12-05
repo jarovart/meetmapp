@@ -51,9 +51,12 @@ class _LoginPageState extends State<LoginPage> {
     switch (result) {
       case Success<void>():
         TextInput.finishAutofillContext(shouldSave: true);
-        await context.read<AppSettingsCubit>().syncFromServer();
-        if (!mounted) return;
-        _navigateAfterLogin(context.read<AuthCubit>().state.userId!);
+        final router = GoRouter.of(context);
+        final settings = context.read<AppSettingsCubit>();
+        final target = widget.redirectionUrl ?? RouteConfig.myProfileUrl;
+
+        await settings.syncFromServer();
+        router.go(target);
       case Failure<void>(:final failure):
         setState(() {
           _loading = false;

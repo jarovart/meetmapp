@@ -4,24 +4,28 @@ class MyLocationsRequested extends MyLocationsEvent {}
 
 class MyLocationsLoadMoreRequested extends MyLocationsEvent {}
 
-class MyLocationLikeToggled extends MyLocationsEvent {
-  MyLocationLikeToggled(this.locationId);
+class MyLocationsLikeToggled extends MyLocationsEvent {
+  MyLocationsLikeToggled(this.locationId);
   final int locationId;
 }
 
-class MyLocationJoinToggled extends MyLocationsEvent {
-  MyLocationJoinToggled(this.locationId);
+class MyLocationsJoinToggled extends MyLocationsEvent {
+  MyLocationsJoinToggled(this.locationId);
   final int locationId;
 }
 
-class MyLocationLikeSynced extends MyLocationsEvent {
-  MyLocationLikeSynced(this.locationId, this.liked);
+class MyLocationsLikeSynced extends MyLocationsEvent {
+  MyLocationsLikeSynced(this.locationId, this.liked);
   final int locationId;
   final bool liked;
 }
 
-class MyLocationJoinSynced extends MyLocationsEvent {
-  MyLocationJoinSynced(this.locationId, this.joined);
+class MyLocationsJoinSynced extends MyLocationsEvent {
+  MyLocationsJoinSynced(this.locationId, this.joined);
   final int locationId;
   final bool joined;
+}
+
+class MyLocationsCleared extends MyLocationsEvent {
+  MyLocationsCleared();
 }

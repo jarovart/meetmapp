@@ -37,6 +37,7 @@ class LocationSearchBloc
     Emitter<LocationSearchState> emit,
   ) async {
     final result = await _locationService.getCurrentPosition();
+    if (isClosed) return;
     switch (result) {
       case Success<LatLng>(:final data):
         emit(state.copyWith(currentPosition: data));
@@ -107,6 +108,7 @@ class LocationSearchBloc
       end: state.filter?.end ?? DateTime.now().add(const Duration(days: 1)),
       page: 0,
     );
+    if (isClosed) return;
 
     switch (result) {
       case Success<PagedResult<Location>>(:final data):
@@ -148,6 +150,7 @@ class LocationSearchBloc
       end: state.filter?.end ?? DateTime.now().add(const Duration(days: 1)),
       page: nextPage,
     );
+    if (isClosed) return;
 
     switch (result) {
       case Success<PagedResult<Location>>(:final data):

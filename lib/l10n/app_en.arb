@@ -237,5 +237,7 @@
   "myProfileTitle": "My Profile",
   "returnTitle": "Return",
   "locationNotFound": "Location not found.",
-  "noJoinedLocations": "No pending events"
+  "noJoinedLocations": "No pending events",
+  "cancel": "Cancel",
+  "logoutMessage": "Do you want to log out?"
 }

@@ -754,4 +754,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get noJoinedLocations => 'Keine ausstehenden Locations';
+
+  @override
+  String get cancel => 'Abbrechen';
+
+  @override
+  String get logoutMessage => 'Möchtest du dich abmelden?';
 }
