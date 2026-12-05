@@ -15,27 +15,7 @@ mixin EditBarHost<T extends StatefulWidget> on State<T> {
   bool get isBusy => false;
 
   EditBarCubit? _editBarCubit;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _editBarCubit = context.read<EditBarCubit>(); // 👈 solange der Baum steht
-  }
-
-  void publishEditBar() {
-    if (!mounted) return;
-    _editBarCubit?.register(
-      EditBarHandler(
-        ownerId: editBarOwnerId,
-        onCancel: onEditBarCancel,
-        onReset: onEditBarReset,
-        onSave: onEditBarSave,
-        canSave: canSave,
-        canReset: canReset,
-        isBusy: isBusy,
-      ),
-    );
-  }
+  EditBarHandler? _published;
 
   @override
   void initState() {
@@ -44,8 +24,39 @@ mixin EditBarHost<T extends StatefulWidget> on State<T> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _editBarCubit = context.read<EditBarCubit>();
+  }
+
+  void publishEditBar() {
+    if (!mounted) {
+      assert(() {
+        debugPrint('editbar PUBLISH skipped (unmounted) $editBarOwnerId');
+        return true;
+      }());
+      return;
+    }
+    final handler = EditBarHandler(
+      ownerId: editBarOwnerId,
+      onCancel: onEditBarCancel,
+      onReset: onEditBarReset,
+      onSave: onEditBarSave,
+      canSave: canSave,
+      canReset: canReset,
+      isBusy: isBusy,
+    );
+
+    _published = handler;
+    _editBarCubit?.register(handler);
+  }
+
+  @override
   void dispose() {
-    _editBarCubit?.unregister(editBarOwnerId);
+    final published = _published;
+    if (published != null) {
+      _editBarCubit?.unregister(published);
+    }
     super.dispose();
   }
 }

@@ -66,7 +66,7 @@ class NavDestination {
   bool isVisible(NavContext ctx) => visibleWhen?.call(ctx) ?? true;
 
   bool matches(String location) {
-    final candidates = [if (routePath != null) routePath!, ...extraMatchPaths];
+    final candidates = [?routePath, ...extraMatchPaths];
     return candidates.any((p) => location == p || location.startsWith('$p/'));
   }
 }

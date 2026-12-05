@@ -123,7 +123,7 @@ final appRouter = GoRouter(
           navigatorKey: _myLocationsNavigatorKey,
           routes: [
             GoRoute(
-              path: '/my-locations',
+              path: RouteConfig.myLocationsUrl,
               builder: (_, __) => const MyLocationsPage(),
             ),
           ],

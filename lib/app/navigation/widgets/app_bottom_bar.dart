@@ -19,7 +19,7 @@ class AppBottomBar extends StatelessWidget {
     final isLoggedIn = context.select<AuthCubit, bool>(
       (c) => c.state.isLoggedIn,
     );
-    final handler = context.watch<EditBarCubit>().state;
+    final handlers = context.watch<EditBarCubit>().state;
     final ctx = NavContext(location: location, isLoggedIn: isLoggedIn);
     final chain = AppNavigation.chainForLocation(
       location,
@@ -32,10 +32,17 @@ class AppBottomBar extends StatelessWidget {
     final rows = <Widget>[];
 
     if (replacing != null && replacing.usesEditBar) {
-      if (handler == null) return const SizedBox(height: 64);
-      rows.add(
-        EditBarRow(key: ValueKey('edit_${handler.ownerId}'), handler: handler),
-      );
+      final handler = handlers[replacing.id];
+      if (handler == null) {
+        rows.add(_EditBarPlaceholder(expected: replacing.id));
+      } else {
+        rows.add(
+          EditBarRow(
+            key: ValueKey('edit_${handler.ownerId}'),
+            handler: handler,
+          ),
+        );
+      }
     } else if (replacing != null && replacing.hasChildren) {
       rows.add(
         NavRow(
@@ -113,6 +120,33 @@ class _RowDivider extends StatelessWidget {
           color: Theme.of(context).colorScheme.outlineVariant,
         ),
       ),
+    );
+  }
+}
+
+class _EditBarPlaceholder extends StatelessWidget {
+  const _EditBarPlaceholder({required this.expected});
+
+  final String expected;
+
+  @override
+  Widget build(BuildContext context) {
+    String? label;
+    assert(() {
+      label = 'editbar: kein Handler für "$expected"';
+      return true;
+    }());
+
+    return SizedBox(
+      height: 64,
+      child: label == null
+          ? null
+          : Center(
+              child: Text(
+                label!,
+                style: const TextStyle(fontSize: 11, color: Colors.redAccent),
+              ),
+            ),
     );
   }
 }

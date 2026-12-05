@@ -3,17 +3,15 @@ import 'package:casttime/app/di/injection.dart';
 import 'package:casttime/app/localization/app_failure_localization.dart';
 import 'package:casttime/app/localization/l10n_extension.dart';
 import 'package:casttime/app/navigation/handler/edit_bar_host.dart';
+import 'package:casttime/app/navigation/model/nav_ids.dart';
 import 'package:casttime/app/navigation/util/route_config.dart';
 import 'package:casttime/app/presentation/banner/appbanner_cubit.dart';
 import 'package:casttime/app/presentation/util/load_status.dart';
 import 'package:casttime/core/permissions/photo_permission.dart';
-import 'package:casttime/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:casttime/features/image/presentation/widgets/thumbnail_image_util.dart';
 import 'package:casttime/features/profile/presentation/bloc/profile_edit_bloc.dart';
 import 'package:casttime/features/profile/presentation/bloc/profile_edit_event.dart';
 import 'package:casttime/features/profile/presentation/bloc/profile_edit_state.dart';
-import 'package:casttime/features/profile/presentation/bloc/user_profile_bloc.dart';
-import 'package:casttime/features/profile/presentation/bloc/user_profile_event.dart';
 import 'package:casttime/features/setting/presentation/page/widget/edit_row.dart';
 import 'package:casttime/features/setting/presentation/page/widget/info_card.dart';
 import 'package:flutter/foundation.dart';
@@ -51,20 +49,29 @@ class _ProfileEditViewState extends State<_ProfileEditView> with EditBarHost {
   final _picker = ImagePicker();
 
   @override
-  String get editBarOwnerId => 'profile-edit';
+  String get editBarOwnerId => NavIds.profileEdit;
 
   @override
   bool get isBusy => context.read<ProfileEditBloc>().state.isBusy;
 
   @override
-  VoidCallback get onEditBarCancel =>
-      () => context.go(RouteConfig.myProfileUrl);
+  VoidCallback get onEditBarCancel => () {
+    if (!mounted) return;
+    context.go(RouteConfig.myProfileUrl);
+  };
 
   @override
-  VoidCallback get onEditBarReset => _resetForm;
+  VoidCallback get onEditBarReset => () {
+    if (!mounted) return;
+    _resetForm();
+  };
 
   @override
-  VoidCallback get onEditBarSave => _submit;
+  VoidCallback get onEditBarSave => () {
+    //debugPrint('SAVE tapped — mounted=$mounted #${identityHashCode(this)}');
+    if (!mounted) return;
+    _submit();
+  };
 
   @override
   void dispose() {
@@ -92,6 +99,8 @@ class _ProfileEditViewState extends State<_ProfileEditView> with EditBarHost {
   }
 
   void _submit() {
+    final valid = _formKey.currentState?.validate() ?? false;
+    debugPrint('SAVE valid=$valid');
     if (!_formKey.currentState!.validate()) return;
     context.read<ProfileEditBloc>().add(ProfileEditSubmitted());
   }
@@ -120,13 +129,16 @@ class _ProfileEditViewState extends State<_ProfileEditView> with EditBarHost {
           context.go(RouteConfig.myProfileUrl);
         }
       },
-      builder: (context, state) => _EditBody(
-        state: state,
-        formKey: _formKey,
-        firstNameCtrl: _firstNameCtrl,
-        lastNameCtrl: _lastNameCtrl,
-        aboutMeCtrl: _aboutMeCtrl,
-        onPickImage: _pickImage,
+      builder: (context, state) => SafeArea(
+        bottom: false,
+        child: _EditBody(
+          state: state,
+          formKey: _formKey,
+          firstNameCtrl: _firstNameCtrl,
+          lastNameCtrl: _lastNameCtrl,
+          aboutMeCtrl: _aboutMeCtrl,
+          onPickImage: _pickImage,
+        ),
       ),
     );
   }
