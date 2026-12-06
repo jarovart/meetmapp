@@ -4,7 +4,6 @@ import 'package:casttime/app/localization/app_failure_localization.dart';
 import 'package:casttime/app/localization/l10n_extension.dart';
 import 'package:casttime/app/navigation/handler/edit_bar_handler.dart';
 import 'package:casttime/app/navigation/handler/edit_bar_host.dart';
-import 'package:casttime/app/navigation/widgets/back_bar.dart';
 import 'package:casttime/app/navigation/widgets/dock_container.dart';
 import 'package:casttime/app/navigation/widgets/edit_bar_row.dart';
 import 'package:casttime/app/presentation/banner/appbanner_cubit.dart';
@@ -151,13 +150,20 @@ class _LocationEditViewState extends State<_LocationEditView> with EditBarHost {
       builder: (context, state) {
         return Scaffold(
           extendBody: true,
-          body: _EditBody(
-            state: state,
-            formKey: _formKey,
-            titleCtrl: _titleCtrl,
-            descriptionCtrl: _descriptionCtrl,
-            addressCtrl: _addressCtrl,
-            onPickImage: _pickImage,
+          body: SafeArea(
+            bottom: false,
+            child: GestureDetector(
+              onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+              behavior: HitTestBehavior.opaque,
+              child: _EditBody(
+                state: state,
+                formKey: _formKey,
+                titleCtrl: _titleCtrl,
+                descriptionCtrl: _descriptionCtrl,
+                addressCtrl: _addressCtrl,
+                onPickImage: _pickImage,
+              ),
+            ),
           ),
           bottomNavigationBar: DockContainer(
             child: EditBarRow(
@@ -227,6 +233,7 @@ class _EditBody extends StatelessWidget {
     }
 
     return SingleChildScrollView(
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       padding: const EdgeInsets.fromLTRB(
         16,
         16,
@@ -250,6 +257,7 @@ class _EditBody extends StatelessWidget {
                         child: TextFormField(
                           controller: titleCtrl,
                           enabled: !state.isBusy,
+                          textInputAction: TextInputAction.next,
                           decoration: InputDecoration(labelText: l10n.title),
                           onChanged: (v) => context
                               .read<LocationEditBloc>()
@@ -265,6 +273,7 @@ class _EditBody extends StatelessWidget {
                         child: TextFormField(
                           controller: descriptionCtrl,
                           enabled: !state.isBusy,
+                          textInputAction: TextInputAction.next,
                           maxLines: 3,
                           decoration: InputDecoration(
                             labelText: l10n.description,
@@ -323,6 +332,7 @@ class _EditBody extends StatelessWidget {
                     child: TextFormField(
                       controller: addressCtrl,
                       enabled: !state.isBusy,
+                      textInputAction: TextInputAction.next,
                       decoration: InputDecoration(
                         labelText: l10n.address,
                         suffixIcon: IconButton(

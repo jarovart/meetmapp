@@ -23,7 +23,11 @@ class MainNavigationShell extends StatelessWidget {
       extendBody: true,
       body: Stack(
         children: [
-          navigationShell,
+          GestureDetector(
+            onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+            behavior: HitTestBehavior.opaque,
+            child: navigationShell, // ← hier herum
+          ),
           BlocBuilder<AppBusyCubit, AppBusyState>(
             builder: (context, AppBusyState state) => state.isBusy
                 ? UploadOverlay(messageKey: state.messageKey)
