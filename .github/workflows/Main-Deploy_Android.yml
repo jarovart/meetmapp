@@ -30,6 +30,12 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Verify gradle config
+        run: |
+          git log --oneline -1
+          grep -n "compileSdk" android/app/build.gradle.kts
+          cat android/gradle.properties
+
       - name: Decode Android keystore
         run: |
           echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > android/app/upload-keystore.jks
