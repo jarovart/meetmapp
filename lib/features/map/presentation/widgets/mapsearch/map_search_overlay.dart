@@ -71,22 +71,22 @@ class MapSearchOverlayState extends State<MapSearchOverlay> {
           width: dockWidth,
           child: Padding(
             padding: const EdgeInsets.only(top: 12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                AnimatedSearchDecoration(
-                  isFocused: _isFocused,
-                  dockWidth: dockWidth,
-                  // Wird EINMAL gebaut, als Objekt an den Decoration-Wrapper
-                  // durchgereicht. Ändert sich _isFocused, baut NUR
-                  // _AnimatedSearchDecoration.build() neu (rein deko-mäßig) –
-                  // dieses child-Objekt hier wird nicht neu konstruiert,
-                  // solange sich searchQuery nicht ändert.
-                  child: _searchField,
-                ),
-                const SizedBox(height: 8),
-                SearchResultsList(onLocationTap: _selectLocation),
-              ],
+            child: TapRegion(
+              onTapOutside: (_) {
+                if (_focusNode.hasFocus) _focusNode.unfocus();
+              },
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  AnimatedSearchDecoration(
+                    isFocused: _isFocused,
+                    dockWidth: dockWidth,
+                    child: _searchField,
+                  ),
+                  const SizedBox(height: 8),
+                  SearchResultsList(onLocationTap: _selectLocation),
+                ],
+              ),
             ),
           ),
         ),

@@ -7,9 +7,10 @@ import 'package:injectable/injectable.dart';
 
 @lazySingleton
 class AuthInterceptor extends Interceptor {
-  AuthInterceptor(this._tokenStorage);
+  AuthInterceptor(this._tokenStorage, @Named('retry') this._retryDio);
 
   final TokenStorage _tokenStorage;
+  final Dio _retryDio;
   static const withAuthentication = 'withAuthentication';
 
   @override
@@ -32,19 +33,38 @@ class AuthInterceptor extends Interceptor {
 
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) async {
-    if (err.response?.statusCode == 401) {
-      final refreshed = await getIt<AuthCubit>().refreshTokenIfNeeded();
-      if (refreshed) {
-        final session = await _tokenStorage.readSession();
-        if (session != null) {
-          err.requestOptions.headers['Authorization'] =
-              'Bearer ${session.tokens.accessToken}';
-          final response = await Dio().fetch(err.requestOptions);
-          debugPrint("Token refreshed, retrying request");
-          return handler.resolve(response);
-        }
-      }
+    final needsAuth = err.requestOptions.extra[withAuthentication] == true;
+
+    if (err.response?.statusCode != 401 || !needsAuth) {
+      return handler.next(err);
     }
-    handler.next(err);
+
+    if (err.requestOptions.extra['retried'] == true) {
+      await getIt<AuthCubit>().logout();
+      return handler.next(err);
+    }
+
+    final refreshed = await getIt<AuthCubit>().refreshTokenIfNeeded();
+    final session = refreshed ? await _tokenStorage.readSession() : null;
+
+    if (session == null) {
+      await getIt<AuthCubit>().logout();
+      return handler.next(err);
+    }
+
+    err.requestOptions.extra['retried'] = true;
+    err.requestOptions.headers['Authorization'] =
+        'Bearer ${session.tokens.accessToken}';
+
+    try {
+      final response = await _retryDio.fetch(err.requestOptions);
+      debugPrint('Token refreshed, retrying request');
+      return handler.resolve(response);
+    } on DioException catch (e) {
+      if (e.response?.statusCode == 401) {
+        await getIt<AuthCubit>().logout();
+      }
+      return handler.next(e);
+    }
   }
 }

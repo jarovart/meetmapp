@@ -83,4 +83,10 @@ abstract class NetworkModule {
       ),
     );
   }
+
+  @lazySingleton
+  @Named('retry')
+  Dio retryDio() => Dio()..interceptors.add(_logInterceptor());
+
+  Interceptor _logInterceptor() => LogInterceptor(responseBody: false);
 }

@@ -104,7 +104,7 @@ import 'package:casttime/features/profile/domain/model/location_list_type.dart'
 import 'package:casttime/features/profile/domain/repository/user_profile_repository.dart'
     as _i78;
 import 'package:casttime/features/profile/domain/service/user_profile_service.dart'
-    as _i715;
+    as _i714;
 import 'package:casttime/features/profile/presentation/bloc/profile_edit_bloc.dart'
     as _i560;
 import 'package:casttime/features/profile/presentation/bloc/user_profile_bloc.dart'
@@ -120,7 +120,7 @@ import 'package:casttime/features/profile/presentation/cubit/liked_locations_cub
 import 'package:casttime/features/profile/presentation/cubit/location_list_cubit.dart'
     as _i182;
 import 'package:casttime/features/profile/presentation/cubit/my_profile_cubit.dart'
-    as _i714;
+    as _i715;
 import 'package:casttime/features/setting/data/api/settings_api.dart' as _i871;
 import 'package:casttime/features/setting/data/repository/settings_repository_impl.dart'
     as _i226;
@@ -183,6 +183,10 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i407.NavigationService>(
       () => _i953.NavigationServiceImpl(),
     );
+    gh.lazySingleton<_i361.Dio>(
+      () => networkModule.retryDio(),
+      instanceName: 'retry',
+    );
     gh.lazySingleton<_i86.GeocodingApi>(
       () => networkModule.provideGeocodingApi(
         gh<_i361.Dio>(instanceName: 'geocoding'),
@@ -203,9 +207,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i511.TokenStorage>(
       () => _i137.SecureTokenStorage(gh<_i558.FlutterSecureStorage>()),
     );
-    gh.lazySingleton<_i938.AuthInterceptor>(
-      () => _i938.AuthInterceptor(gh<_i511.TokenStorage>()),
-    );
     gh.lazySingleton<_i418.LocationPermissionService>(
       () =>
           _i977.GeolocatorPermissionService(gh<_i455.LocationFailureMapper>()),
@@ -214,6 +215,12 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i466.GeocodingRepositoryImpl(
         gh<_i86.GeocodingApi>(),
         gh<_i993.ApiFailureMapper>(),
+      ),
+    );
+    gh.lazySingleton<_i938.AuthInterceptor>(
+      () => _i938.AuthInterceptor(
+        gh<_i511.TokenStorage>(),
+        gh<_i361.Dio>(instanceName: 'retry'),
       ),
     );
     gh.lazySingleton<_i361.Dio>(
@@ -306,14 +313,14 @@ extension GetItInjectableX on _i174.GetIt {
       (initialLocation, _) =>
           _i370.LocationBloc(gh<_i283.LocationService>(), initialLocation),
     );
-    gh.lazySingleton<_i714.MyProfileCubit>(
-      () => _i714.MyProfileCubit(
+    gh.lazySingleton<_i714.UserProfileService>(
+      () => _i732.UserProfileServiceImpl(gh<_i78.UserProfileRepository>()),
+    );
+    gh.lazySingleton<_i715.MyProfileCubit>(
+      () => _i715.MyProfileCubit(
         gh<_i78.UserProfileRepository>(),
         gh<_i713.AuthCubit>(),
       ),
-    );
-    gh.lazySingleton<_i715.UserProfileService>(
-      () => _i732.UserProfileServiceImpl(gh<_i78.UserProfileRepository>()),
     );
     gh.lazySingleton<_i101.AppSettingsCubit>(
       () => _i101.AppSettingsCubit(
@@ -345,13 +352,13 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factoryParam<_i182.LocationListCubit, String, _i607.LocationListType>(
       (username, listType) => _i182.LocationListCubit(
-        gh<_i715.UserProfileService>(),
+        gh<_i714.UserProfileService>(),
         username,
         listType,
       ),
     );
     gh.factory<_i995.UserProfileBloc>(
-      () => _i995.UserProfileBloc(gh<_i715.UserProfileService>()),
+      () => _i995.UserProfileBloc(gh<_i714.UserProfileService>()),
     );
     gh.factoryParam<_i190.LocationCreateBloc, _i9.LatLng?, String?>(
       (position, initialAddress) => _i190.LocationCreateBloc(
@@ -382,21 +389,21 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i560.ProfileEditBloc(
         gh<_i78.UserProfileRepository>(),
         gh<_i796.ImageCompressorService>(),
-        gh<_i714.MyProfileCubit>(),
+        gh<_i715.MyProfileCubit>(),
         gh<_i975.AppBusyCubit>(),
       ),
     );
     gh.factoryParam<_i583.CreatedLocationsCubit, String, dynamic>(
       (username, _) =>
-          _i583.CreatedLocationsCubit(gh<_i715.UserProfileService>(), username),
+          _i583.CreatedLocationsCubit(gh<_i714.UserProfileService>(), username),
     );
     gh.factoryParam<_i660.JoinedLocationsCubit, String, dynamic>(
       (username, _) =>
-          _i660.JoinedLocationsCubit(gh<_i715.UserProfileService>(), username),
+          _i660.JoinedLocationsCubit(gh<_i714.UserProfileService>(), username),
     );
     gh.factoryParam<_i288.LikedLocationsCubit, String, dynamic>(
       (username, _) =>
-          _i288.LikedLocationsCubit(gh<_i715.UserProfileService>(), username),
+          _i288.LikedLocationsCubit(gh<_i714.UserProfileService>(), username),
     );
     return this;
   }

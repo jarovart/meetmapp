@@ -12,14 +12,14 @@ import 'package:injectable/injectable.dart';
 
 @lazySingleton
 class MyProfileCubit extends Cubit<MyProfileState> {
-  MyProfileCubit(this._repository, AuthCubit authCubit)
+  MyProfileCubit(this._repository, this._authCubit)
     : super(const MyProfileState()) {
-    _authSubscription = authCubit.stream.listen((auth) {
-      if (!auth.isLoggedIn) emit(const MyProfileState());
-    });
+    _authSubscription = _authCubit.stream.listen(_onAuthChanged);
+    if (_authCubit.state.isLoggedIn) load();
   }
 
   final UserProfileRepository _repository;
+  final AuthCubit _authCubit;
   late final StreamSubscription<AuthState> _authSubscription;
 
   Future<void> load() async {
@@ -33,6 +33,14 @@ class MyProfileCubit extends Cubit<MyProfileState> {
         emit(state.copyWith(status: LoadStatus.success, profile: data));
       case Failure<UserProfile>(:final failure):
         emit(state.copyWith(status: LoadStatus.failure, failure: failure));
+    }
+  }
+
+  void _onAuthChanged(AuthState state) {
+    if (state.isLoggedIn) {
+      if (this.state.profile == null) load();
+    } else {
+      emit(const MyProfileState());
     }
   }
 
