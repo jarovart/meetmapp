@@ -1,4 +1,5 @@
 import 'package:casttime/app/di/injection.dart';
+import 'package:casttime/app/presentation/util/load_status.dart';
 import 'package:casttime/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:casttime/features/profile/presentation/bloc/user_profile_bloc.dart';
 import 'package:casttime/features/profile/presentation/bloc/user_profile_event.dart';
@@ -44,6 +45,16 @@ class _ProfileView extends StatelessWidget {
           onRetry: () => context.read<UserProfileBloc>().add(
             UserProfileRequested(username),
           ),
+          onRefreshProfile: () async {
+            final bloc = context.read<UserProfileBloc>();
+            bloc.add(UserProfileRequested(username));
+            await bloc.stream
+                .firstWhere((s) => s.status != LoadStatus.loading)
+                .timeout(
+                  const Duration(seconds: 10),
+                  onTimeout: () => bloc.state,
+                );
+          },
         );
       },
     );

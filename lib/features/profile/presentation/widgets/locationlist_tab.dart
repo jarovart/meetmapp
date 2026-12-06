@@ -93,6 +93,7 @@ class _LocationListTabState extends State<LocationListTab> {
       child: ListView.separated(
         key: PageStorageKey(widget.title),
         padding: const EdgeInsets.all(16),
+        physics: const AlwaysScrollableScrollPhysics(),
         itemCount: widget.locations.length + (widget.isLoadingMore ? 1 : 0),
         separatorBuilder: (_, _) => const SizedBox(height: 12),
         itemBuilder: (context, index) {

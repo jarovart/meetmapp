@@ -13,6 +13,7 @@ extension ProfileDtoMapper on ProfileResponseDTO {
       aboutMe: aboutMe,
       likedLocationCount: likedLocationCount,
       joinedLocationCount: joinedLocationCount,
+      createdLocationCount: createdLocationCount,
     );
   }
 }

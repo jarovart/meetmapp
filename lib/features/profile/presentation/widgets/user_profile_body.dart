@@ -11,12 +11,14 @@ class ProfileBody extends StatelessWidget {
     required this.profile,
     required this.isMyProfile,
     required this.onRetry,
+    required this.onRefreshProfile,
   });
 
   final LoadStatus status;
   final UserProfile? profile;
   final bool isMyProfile;
   final VoidCallback onRetry;
+  final Future<void> Function() onRefreshProfile;
 
   @override
   Widget build(BuildContext context) {
@@ -44,6 +46,10 @@ class ProfileBody extends StatelessWidget {
       );
     }
 
-    return ProfileScaffold(profile: loaded, isMyProfile: isMyProfile);
+    return ProfileScaffold(
+      profile: loaded,
+      isMyProfile: isMyProfile,
+      onRefreshProfile: onRefreshProfile,
+    );
   }
 }

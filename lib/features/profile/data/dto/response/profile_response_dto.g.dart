@@ -20,6 +20,7 @@ ProfileResponseDTO _$ProfileResponseDTOFromJson(Map<String, dynamic> json) =>
       aboutMe: json['aboutMe'] as String?,
       likedLocationCount: (json['likedLocationCount'] as num?)?.toInt(),
       joinedLocationCount: (json['joinedLocationCount'] as num?)?.toInt(),
+      createdLocationCount: (json['createdLocationCount'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$ProfileResponseDTOToJson(ProfileResponseDTO instance) =>
@@ -32,4 +33,5 @@ Map<String, dynamic> _$ProfileResponseDTOToJson(ProfileResponseDTO instance) =>
       'aboutMe': instance.aboutMe,
       'likedLocationCount': instance.likedLocationCount,
       'joinedLocationCount': instance.joinedLocationCount,
+      'createdLocationCount': instance.createdLocationCount,
     };

@@ -10,10 +10,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ProfileScaffold extends StatelessWidget {
-  const ProfileScaffold({required this.profile, required this.isMyProfile});
+  const ProfileScaffold({
+    required this.profile,
+    required this.isMyProfile,
+    required this.onRefreshProfile,
+  });
 
   final UserProfile profile;
   final bool isMyProfile;
+  final Future<void> Function() onRefreshProfile;
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +51,11 @@ class ProfileScaffold extends StatelessWidget {
         ],
         child: Scaffold(
           appBar: AppBar(title: Text(l10n.profileOf(profile.username))),
-          body: ProfileBody(profile: profile, isMyProfile: isMyProfile),
+          body: ProfileBody(
+            profile: profile,
+            isMyProfile: isMyProfile,
+            onRefreshProfile: onRefreshProfile,
+          ),
         ),
       ),
     );

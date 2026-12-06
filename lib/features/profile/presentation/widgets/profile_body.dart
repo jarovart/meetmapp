@@ -1,5 +1,4 @@
 import 'package:casttime/app/localization/l10n_extension.dart';
-import 'package:casttime/features/profile/domain/model/location_list_type.dart';
 import 'package:casttime/features/profile/domain/model/user_profile.dart';
 import 'package:casttime/features/profile/presentation/cubit/created_locations_cubit.dart';
 import 'package:casttime/features/profile/presentation/cubit/joined_locations_cubit.dart';
@@ -12,10 +11,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
 class ProfileBody extends StatelessWidget {
-  const ProfileBody({required this.profile, required this.isMyProfile});
+  const ProfileBody({
+    required this.profile,
+    required this.isMyProfile,
+    required this.onRefreshProfile,
+  });
 
   final UserProfile profile;
   final bool isMyProfile;
+  final Future<void> Function() onRefreshProfile;
 
   @override
   Widget build(BuildContext context) {
@@ -53,10 +57,19 @@ class ProfileBody extends StatelessWidget {
       ],
       body: TabBarView(
         children: [
-          LocationTab<CreatedLocationsCubit>(title: l10n.createdLocations),
-          LocationTab<JoinedLocationsCubit>(title: l10n.joinedLocations),
+          LocationTab<CreatedLocationsCubit>(
+            title: l10n.createdLocations,
+            onRefreshProfile: onRefreshProfile,
+          ),
+          LocationTab<JoinedLocationsCubit>(
+            title: l10n.joinedLocations,
+            onRefreshProfile: onRefreshProfile,
+          ),
           if (isMyProfile)
-            LocationTab<LikedLocationsCubit>(title: l10n.likedLocations),
+            LocationTab<LikedLocationsCubit>(
+              title: l10n.likedLocations,
+              onRefreshProfile: onRefreshProfile,
+            ),
         ],
       ),
     );

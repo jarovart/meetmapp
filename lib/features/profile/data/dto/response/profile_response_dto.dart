@@ -13,6 +13,7 @@ class ProfileResponseDTO {
   final String? aboutMe;
   final int? likedLocationCount;
   final int? joinedLocationCount;
+  final int? createdLocationCount;
 
   ProfileResponseDTO({
     required this.id,
@@ -23,6 +24,7 @@ class ProfileResponseDTO {
     required this.aboutMe,
     required this.likedLocationCount,
     required this.joinedLocationCount,
+    required this.createdLocationCount,
   });
 
   factory ProfileResponseDTO.fromJson(Map<String, dynamic> json) =>
