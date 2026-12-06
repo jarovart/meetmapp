@@ -51,7 +51,7 @@ abstract class NetworkModule {
   }
 
   @lazySingleton
-  AuthApi provideAuthApi(Dio dio) => AuthApi(dio);
+  AuthApi authApi(@Named('noAuth') Dio dio) => AuthApi(dio);
 
   @lazySingleton
   UserProfileApi provideProfileApi(Dio dio) => UserProfileApi(dio);
@@ -85,8 +85,18 @@ abstract class NetworkModule {
   }
 
   @lazySingleton
-  @Named('retry')
-  Dio retryDio() => Dio()..interceptors.add(_logInterceptor());
+  @Named('noAuth')
+  Dio plainDio(LoggingInterceptor loggingInterceptor) {
+    final dio = Dio(
+      BaseOptions(
+        baseUrl: ApiConfig.baseUrl,
+        connectTimeout: const Duration(seconds: 10),
+        receiveTimeout: const Duration(seconds: 15),
+      ),
+    );
 
-  Interceptor _logInterceptor() => LogInterceptor(responseBody: false);
+    dio.interceptors.add(loggingInterceptor);
+
+    return dio;
+  }
 }

@@ -183,10 +183,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i407.NavigationService>(
       () => _i953.NavigationServiceImpl(),
     );
-    gh.lazySingleton<_i361.Dio>(
-      () => networkModule.retryDio(),
-      instanceName: 'retry',
-    );
     gh.lazySingleton<_i86.GeocodingApi>(
       () => networkModule.provideGeocodingApi(
         gh<_i361.Dio>(instanceName: 'geocoding'),
@@ -204,6 +200,10 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i1041.ImageLoaderService>(
       () => _i1041.ImageLoaderService(gh<_i361.Dio>(instanceName: 'images')),
     );
+    gh.lazySingleton<_i361.Dio>(
+      () => networkModule.plainDio(gh<_i994.LoggingInterceptor>()),
+      instanceName: 'noAuth',
+    );
     gh.lazySingleton<_i511.TokenStorage>(
       () => _i137.SecureTokenStorage(gh<_i558.FlutterSecureStorage>()),
     );
@@ -211,16 +211,26 @@ extension GetItInjectableX on _i174.GetIt {
       () =>
           _i977.GeolocatorPermissionService(gh<_i455.LocationFailureMapper>()),
     );
+    gh.lazySingleton<_i938.AuthInterceptor>(
+      () => _i938.AuthInterceptor(
+        gh<_i511.TokenStorage>(),
+        gh<_i361.Dio>(instanceName: 'noAuth'),
+      ),
+    );
     gh.lazySingleton<_i493.GeocodingRepository>(
       () => _i466.GeocodingRepositoryImpl(
         gh<_i86.GeocodingApi>(),
         gh<_i993.ApiFailureMapper>(),
       ),
     );
-    gh.lazySingleton<_i938.AuthInterceptor>(
-      () => _i938.AuthInterceptor(
+    gh.lazySingleton<_i401.AuthApi>(
+      () => networkModule.authApi(gh<_i361.Dio>(instanceName: 'noAuth')),
+    );
+    gh.lazySingleton<_i357.AuthRepository>(
+      () => _i17.AuthRepositoryImpl(
+        gh<_i401.AuthApi>(),
+        gh<_i993.ApiFailureMapper>(),
         gh<_i511.TokenStorage>(),
-        gh<_i361.Dio>(instanceName: 'retry'),
       ),
     );
     gh.lazySingleton<_i361.Dio>(
@@ -231,9 +241,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i507.LocationApi>(
       () => networkModule.provideLocationApi(gh<_i361.Dio>()),
-    );
-    gh.lazySingleton<_i401.AuthApi>(
-      () => networkModule.provideAuthApi(gh<_i361.Dio>()),
     );
     gh.lazySingleton<_i718.UserProfileApi>(
       () => networkModule.provideProfileApi(gh<_i361.Dio>()),
@@ -249,6 +256,10 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i606.ImageApi>(
       () => networkModule.provideImageApi(gh<_i361.Dio>()),
+    );
+    gh.lazySingleton<_i713.AuthCubit>(
+      () =>
+          _i713.AuthCubit(gh<_i357.AuthRepository>(), gh<_i511.TokenStorage>()),
     );
     gh.lazySingleton<_i287.SettingsRepository>(
       () => _i226.SettingsRepositoryImpl(
@@ -268,15 +279,16 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i993.ApiFailureMapper>(),
       ),
     );
+    gh.lazySingleton<_i101.AppSettingsCubit>(
+      () => _i101.AppSettingsCubit(
+        gh<_i713.AuthCubit>(),
+        gh<_i287.SettingsRepository>(),
+        gh<_i297.PreferencesRepository>(),
+      ),
+    );
     gh.lazySingleton<_i78.UserProfileRepository>(
       () => _i266.UserProfileRepositoryImpl(
         gh<_i718.UserProfileApi>(),
-        gh<_i993.ApiFailureMapper>(),
-      ),
-    );
-    gh.lazySingleton<_i357.AuthRepository>(
-      () => _i17.AuthRepositoryImpl(
-        gh<_i401.AuthApi>(),
         gh<_i993.ApiFailureMapper>(),
       ),
     );
@@ -293,11 +305,15 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i267.PlaceSuggestionCubit>(
       () => _i267.PlaceSuggestionCubit(gh<_i911.PlaceService>()),
     );
-    gh.lazySingleton<_i713.AuthCubit>(
-      () =>
-          _i713.AuthCubit(gh<_i357.AuthRepository>(), gh<_i511.TokenStorage>()),
-    );
     gh.factory<_i144.InfoBloc>(() => _i144.InfoBloc(gh<_i1030.InfoService>()));
+    gh.factory<_i207.SettingsFormBloc>(
+      () => _i207.SettingsFormBloc(
+        gh<_i713.AuthCubit>(),
+        gh<_i101.AppSettingsCubit>(),
+        gh<_i287.SettingsRepository>(),
+        gh<_i297.PreferencesRepository>(),
+      ),
+    );
     gh.factory<_i576.UserSearchBloc>(
       () => _i576.UserSearchBloc(gh<_i78.UserProfileRepository>()),
     );
@@ -320,13 +336,6 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i715.MyProfileCubit(
         gh<_i78.UserProfileRepository>(),
         gh<_i713.AuthCubit>(),
-      ),
-    );
-    gh.lazySingleton<_i101.AppSettingsCubit>(
-      () => _i101.AppSettingsCubit(
-        gh<_i713.AuthCubit>(),
-        gh<_i287.SettingsRepository>(),
-        gh<_i297.PreferencesRepository>(),
       ),
     );
     gh.factoryParam<_i549.LocationEditBloc, int, dynamic>(
@@ -375,14 +384,6 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i197.MapBloc(
         gh<_i283.LocationService>(),
         gh<_i418.LocationPermissionService>(),
-      ),
-    );
-    gh.factory<_i207.SettingsFormBloc>(
-      () => _i207.SettingsFormBloc(
-        gh<_i713.AuthCubit>(),
-        gh<_i101.AppSettingsCubit>(),
-        gh<_i287.SettingsRepository>(),
-        gh<_i297.PreferencesRepository>(),
       ),
     );
     gh.factory<_i560.ProfileEditBloc>(

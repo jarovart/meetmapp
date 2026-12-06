@@ -1,5 +1,6 @@
 import 'package:casttime/core/failure/api_failure_mapper.dart';
 import 'package:casttime/core/result/app_result.dart';
+import 'package:casttime/core/storage/token_storage.dart';
 import 'package:casttime/features/auth/data/api/auth_api.dart';
 import 'package:casttime/features/auth/data/dto/request/forgot_password_request_dto.dart';
 import 'package:casttime/features/auth/data/dto/request/login_request_dto.dart';
@@ -18,10 +19,11 @@ import 'package:injectable/injectable.dart';
 
 @LazySingleton(as: AuthRepository)
 class AuthRepositoryImpl implements AuthRepository {
-  const AuthRepositoryImpl(this._api, this._failureMapper);
+  const AuthRepositoryImpl(this._api, this._failureMapper, this._tokenStorage);
 
   final AuthApi _api;
   final ApiFailureMapper _failureMapper;
+  final TokenStorage _tokenStorage;
 
   @override
   Future<AppResult<AuthSession>> login(String username, String password) async {
@@ -44,10 +46,17 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<void> logout() async {
     try {
-      await _api.logout();
-      debugPrint("logout success");
+      final session = await _tokenStorage.readSession();
+      final refreshToken = session?.tokens.refreshToken;
+
+      if (refreshToken != null && refreshToken.isNotEmpty) {
+        await _api.logout(RefreshTokenRequestDTO(refreshToken: refreshToken));
+        debugPrint('logout success');
+      }
     } catch (_) {
       debugPrint("logout failed");
+    } finally {
+      await _tokenStorage.clearSession();
     }
   }
 

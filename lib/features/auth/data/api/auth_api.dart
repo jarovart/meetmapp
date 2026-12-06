@@ -28,7 +28,7 @@ abstract class AuthApi {
 
   @POST('/api/auth/logout')
   @Extra(<String, Object>{AuthInterceptor.withAuthentication: true})
-  Future<void> logout();
+  Future<void> logout(@Body() RefreshTokenRequestDTO request);
 
   @POST('/api/auth/register')
   Future<void> register(@Body() RegisterRequestDTO registerRequest);
