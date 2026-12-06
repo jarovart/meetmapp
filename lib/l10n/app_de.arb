@@ -235,5 +235,8 @@
   "locationNotFound": "Location konnte nicht gefunden werden.",
   "noJoinedLocations": "Keine ausstehenden Locations",
   "cancel": "Abbrechen",
-  "logoutMessage": "Möchtest du dich abmelden?"
+  "logoutMessage": "Möchtest du dich abmelden?",
+  "noLocationTitle": "Standort nicht verfügbar",
+  "noLocationHint": "Wir konnten deine Position nicht ermitteln. Wähle einen Ort im Filter, um Locations in der Nähe zu sehen.",
+  "choosePlaceManually": "Ort wählen"
 }

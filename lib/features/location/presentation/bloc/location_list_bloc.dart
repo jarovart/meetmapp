@@ -3,6 +3,7 @@ import 'package:casttime/core/failure/app_failure.dart';
 import 'package:casttime/core/result/app_result.dart';
 import 'package:casttime/core/result/paged_result.dart';
 import 'package:casttime/features/location/domain/model/location.dart';
+import 'package:casttime/features/location/domain/model/location_filter.dart';
 import 'package:casttime/features/location/domain/serviceinterface/location_service.dart';
 import 'package:casttime/features/location/domain/util/location_bounds_calculator.dart';
 import 'package:casttime/features/location/presentation/bloc/location_list_event.dart';
@@ -36,14 +37,18 @@ class LocationSearchBloc
     LocationSearchStarted event,
     Emitter<LocationSearchState> emit,
   ) async {
+    emit(state.copyWith(status: LoadStatus.loading));
+
     final result = await _locationService.getCurrentPosition();
     if (isClosed) return;
-    switch (result) {
-      case Success<LatLng>(:final data):
-        emit(state.copyWith(currentPosition: data));
-      case Failure<LatLng>(:final failure):
-        emit(state.copyWith(failure: failure));
-    }
+
+    final center = switch (result) {
+      Success(:final data) => data,
+      Failure() => null,
+    };
+
+    emit(state.copyWith(filter: LocationFilter.initial(center: center)));
+    add(LocationSearchSubmitted());
   }
 
   Future<void> _onQueryChanged(
@@ -51,7 +56,7 @@ class LocationSearchBloc
     Emitter<LocationSearchState> emit,
   ) async {
     emit(state.copyWith(query: event.query));
-    if (event.query.trim().length < 3) {
+    if (event.query.trim().isNotEmpty && event.query.trim().length < 3) {
       _searchDebouncer.cancel();
       return;
     }
@@ -62,7 +67,7 @@ class LocationSearchBloc
     LocationSearchSubmitted event,
     Emitter<LocationSearchState> emit,
   ) async {
-    if (state.query.trim().length < 3) return;
+    if (state.query.trim().isNotEmpty && state.query.trim().length < 3) return;
     await _search(emit);
   }
 
@@ -71,7 +76,7 @@ class LocationSearchBloc
     Emitter<LocationSearchState> emit,
   ) async {
     emit(state.copyWith(filter: event.filter));
-    if (state.query.trim().length < 3) return;
+    if (state.query.trim().isNotEmpty && state.query.trim().length < 3) return;
     await _search(emit);
   }
 
@@ -79,7 +84,8 @@ class LocationSearchBloc
     LocationSearchCleared event,
     Emitter<LocationSearchState> emit,
   ) async {
-    emit(state.copyWith(query: '', locations: [], status: LoadStatus.initial));
+    emit(state.copyWith(query: ''));
+    await _search(emit);
   }
 
   Future<void> _search(Emitter<LocationSearchState> emit) async {

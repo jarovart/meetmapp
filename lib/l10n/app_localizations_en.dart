@@ -749,4 +749,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logoutMessage => 'Do you want to log out?';
+
+  @override
+  String get noLocationTitle => 'gps location not available';
+
+  @override
+  String get noLocationHint =>
+      'We could not determine your position, choose a place on the filter dialog.';
+
+  @override
+  String get choosePlaceManually => 'Choose a place';
 }

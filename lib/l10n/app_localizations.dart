@@ -1480,6 +1480,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Do you want to log out?'**
   String get logoutMessage;
+
+  /// No description provided for @noLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'gps location not available'**
+  String get noLocationTitle;
+
+  /// No description provided for @noLocationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not determine your position, choose a place on the filter dialog.'**
+  String get noLocationHint;
+
+  /// No description provided for @choosePlaceManually.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a place'**
+  String get choosePlaceManually;
 }
 
 class _AppLocalizationsDelegate

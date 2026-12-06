@@ -44,12 +44,15 @@ class _LocationFilterDialogState extends State<LocationFilterDialog> {
   @override
   void initState() {
     super.initState();
-    final current = context.read<LocationSearchBloc>().state.filter;
-    _start = current?.start;
-    _end = current?.end;
-    _center = current?.center;
-    _radius = current?.radiusKm ?? 10;
-    _placeCtrl.text = current?.placeText ?? '';
+    final current =
+        context.read<LocationSearchBloc>().state.filter ??
+        LocationFilter.initial();
+
+    _start = current.start;
+    _end = current.end;
+    _center = current.center;
+    _radius = current.radiusKm;
+    _placeCtrl.text = current.placeText ?? '';
   }
 
   @override
@@ -271,14 +274,10 @@ class _LocationFilterDialogState extends State<LocationFilterDialog> {
                 children: [
                   TextButton(
                     onPressed: () {
-                      setState(() {
-                        _start = null;
-                        _end = null;
-                        _center = null;
-                        _radius = 10;
-                        _placeCtrl.clear();
-                      });
-                      context.read<PlaceSuggestionCubit>().clear();
+                      context.read<LocationSearchBloc>().add(
+                        LocationSearchStarted(),
+                      );
+                      Navigator.of(context).pop();
                     },
                     child: Text(l10n.reset),
                   ),

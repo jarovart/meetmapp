@@ -239,5 +239,8 @@
   "locationNotFound": "Location not found.",
   "noJoinedLocations": "No pending events",
   "cancel": "Cancel",
-  "logoutMessage": "Do you want to log out?"
+  "logoutMessage": "Do you want to log out?",
+  "noLocationTitle": "gps location not available",
+  "noLocationHint": "We could not determine your position, choose a place on the filter dialog.",
+  "choosePlaceManually": "Choose a place"
 }

@@ -13,4 +13,14 @@ abstract class LocationFilter with _$LocationFilter {
     String? placeText,
     @Default(10.0) double radiusKm,
   }) = _LocationFilter;
+
+  factory LocationFilter.initial({LatLng? center}) {
+    final now = DateTime.now();
+    return LocationFilter(
+      start: now,
+      end: now.add(const Duration(days: 1)),
+      center: center,
+      radiusKm: 10,
+    );
+  }
 }

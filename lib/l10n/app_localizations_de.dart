@@ -760,4 +760,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get logoutMessage => 'Möchtest du dich abmelden?';
+
+  @override
+  String get noLocationTitle => 'Standort nicht verfügbar';
+
+  @override
+  String get noLocationHint =>
+      'Wir konnten deine Position nicht ermitteln. Wähle einen Ort im Filter, um Locations in der Nähe zu sehen.';
+
+  @override
+  String get choosePlaceManually => 'Ort wählen';
 }

@@ -5,9 +5,11 @@ import 'package:casttime/app/di/injection.dart';
 import 'package:casttime/app/localization/app_failure_localization.dart';
 import 'package:casttime/app/localization/l10n_extension.dart';
 import 'package:casttime/app/presentation/util/load_status.dart';
+import 'package:casttime/core/failure/app_failure.dart';
 import 'package:casttime/features/location/presentation/bloc/location_list_bloc.dart';
 import 'package:casttime/features/location/presentation/bloc/location_list_event.dart';
 import 'package:casttime/features/location/presentation/bloc/location_list_state.dart';
+import 'package:casttime/features/location/presentation/pages/location_filter_dialog.dart';
 import 'package:casttime/features/location/presentation/pages/widget/location_card.dart';
 import 'package:casttime/features/location/presentation/pages/widget/search_filter_bar.dart';
 import 'package:material_ui/material_ui.dart';
@@ -43,6 +45,10 @@ class _LocationsListView extends StatelessWidget {
             if (state.status == LoadStatus.loading) {
               return const Center(child: CircularProgressIndicator());
             }
+            if (state.failure is NoLocationAvailable &&
+                state.locations.isEmpty) {
+              return const _NoLocationHint();
+            }
             if (state.status == LoadStatus.failure && state.locations.isEmpty) {
               return Center(
                 child: Text(
@@ -53,19 +59,20 @@ class _LocationsListView extends StatelessWidget {
             }
             if (state.locations.isEmpty) {
               return RefreshIndicator(
-                onRefresh: () async => context.read<LocationSearchBloc>().add(
-                  LocationSearchSubmitted(),
-                ),
+                onRefresh: () async {
+                  final bloc = context.read<LocationSearchBloc>();
+                  bloc.add(LocationSearchSubmitted());
+                  await bloc.stream
+                      .firstWhere((s) => s.status != LoadStatus.loading)
+                      .timeout(
+                        const Duration(seconds: 10),
+                        onTimeout: () => bloc.state,
+                      );
+                },
                 child: ListView(
                   children: [
                     const SizedBox(height: 200),
-                    Center(
-                      child: Text(
-                        state.query.length <= 3
-                            ? l10n.useSearch
-                            : l10n.noLocationsFound,
-                      ),
-                    ),
+                    Center(child: Text(l10n.noLocationsFound)),
                   ],
                 ),
               );
@@ -138,6 +145,59 @@ class _LocationsListView extends StatelessWidget {
               child: const SearchAndFilterBar(),
             ),
           ),
+        ),
+      ],
+    );
+  }
+}
+
+class _NoLocationHint extends StatelessWidget {
+  const _NoLocationHint();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final colors = Theme.of(context).colorScheme;
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(32, 120, 32, 32),
+      children: [
+        Icon(
+          Icons.location_off_outlined,
+          size: 48,
+          color: colors.onSurfaceVariant,
+        ),
+        const SizedBox(height: 16),
+        Text(
+          l10n.noLocationTitle,
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        const SizedBox(height: 8),
+        Text(
+          l10n.noLocationHint,
+          textAlign: TextAlign.center,
+          style: TextStyle(color: colors.onSurfaceVariant),
+        ),
+        const SizedBox(height: 24),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          alignment: WrapAlignment.center,
+          children: [
+            FilledButton.icon(
+              onPressed: () => LocationFilterDialog.show(context),
+              icon: const Icon(Icons.tune),
+              label: Text(l10n.choosePlaceManually),
+            ),
+            OutlinedButton.icon(
+              onPressed: () => context.read<LocationSearchBloc>().add(
+                LocationSearchStarted(),
+              ),
+              icon: const Icon(Icons.refresh),
+              label: Text(l10n.retry),
+            ),
+          ],
         ),
       ],
     );
