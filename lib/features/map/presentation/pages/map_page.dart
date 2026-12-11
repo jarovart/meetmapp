@@ -144,6 +144,10 @@ class _MapPageState extends State<MapPage> {
             options: MapOptions(
               initialCenter: state.currentPosition ?? LatLng(51.1657, 10.4515),
               initialZoom: state.zoom,
+              initialRotation: 0,
+              interactionOptions: const InteractionOptions(
+                flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
+              ),
               onMapReady: () => mapBloc.add(MapStarted()),
               onMapEvent: (event) {
                 debugPrint(

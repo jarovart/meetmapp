@@ -77,87 +77,90 @@ class _LoginPageState extends State<LoginPage> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
 
-    return BottomBarLayoutWidget(
-      childWidget: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Center(
-            child: Text(
-              l10n.login,
-              style: Theme.of(context).textTheme.headlineMedium,
+    return ColoredBox(
+      color: Theme.of(context).scaffoldBackgroundColor,
+      child: BottomBarLayoutWidget(
+        childWidget: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Center(
+              child: Text(
+                l10n.login,
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
             ),
-          ),
-          const SizedBox(height: 16),
+            const SizedBox(height: 16),
 
-          AutofillGroup(
-            child: Column(
-              children: [
-                TextField(
-                  controller: _userCtrl,
-                  decoration: InputDecoration(labelText: l10n.username),
-                  autofillHints: const [
-                    AutofillHints.username,
-                    AutofillHints.email,
-                  ],
-                  textInputAction: TextInputAction.next,
-                  enabled: !_loading,
+            AutofillGroup(
+              child: Column(
+                children: [
+                  TextField(
+                    controller: _userCtrl,
+                    decoration: InputDecoration(labelText: l10n.username),
+                    autofillHints: const [
+                      AutofillHints.username,
+                      AutofillHints.email,
+                    ],
+                    textInputAction: TextInputAction.next,
+                    enabled: !_loading,
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: _passCtrl,
+                    decoration: InputDecoration(labelText: l10n.password),
+                    autofillHints: const [AutofillHints.password],
+                    obscureText: true,
+                    textInputAction: TextInputAction.done,
+                    enabled: !_loading,
+                    onSubmitted: (_) => _submit(),
+                  ),
+                ],
+              ),
+            ),
+
+            TextButton(
+              onPressed: () => context.push(RouteConfig.forgotPasswordUrl),
+              child: Text(l10n.forgotPasswordQuestion),
+            ),
+
+            const SizedBox(height: 16),
+            if (_failure != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Text(
+                  _failure!.localizedMessage(l10n),
+                  style: const TextStyle(color: Colors.red),
                 ),
-                const SizedBox(height: 12),
-                TextField(
-                  controller: _passCtrl,
-                  decoration: InputDecoration(labelText: l10n.password),
-                  autofillHints: const [AutofillHints.password],
-                  obscureText: true,
-                  textInputAction: TextInputAction.done,
-                  enabled: !_loading,
-                  onSubmitted: (_) => _submit(),
+              ),
+
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: _loading ? null : _submit,
+                child: _loading
+                    ? const SizedBox(
+                        height: 18,
+                        width: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : Text(l10n.login),
+              ),
+            ),
+
+            const SizedBox(height: 16),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(l10n.noAccountQuestion),
+                TextButton(
+                  onPressed: () => context.push(RouteConfig.registerUrl),
+                  child: Text(l10n.register),
                 ),
               ],
             ),
-          ),
-
-          TextButton(
-            onPressed: () => context.push(RouteConfig.forgotPasswordUrl),
-            child: Text(l10n.forgotPasswordQuestion),
-          ),
-
-          const SizedBox(height: 16),
-          if (_failure != null)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Text(
-                _failure!.localizedMessage(l10n),
-                style: const TextStyle(color: Colors.red),
-              ),
-            ),
-
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              onPressed: _loading ? null : _submit,
-              child: _loading
-                  ? const SizedBox(
-                      height: 18,
-                      width: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : Text(l10n.login),
-            ),
-          ),
-
-          const SizedBox(height: 16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(l10n.noAccountQuestion),
-              TextButton(
-                onPressed: () => context.push(RouteConfig.registerUrl),
-                child: Text(l10n.register),
-              ),
-            ],
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

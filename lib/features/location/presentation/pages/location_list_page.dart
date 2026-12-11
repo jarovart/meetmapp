@@ -80,7 +80,7 @@ class _LocationsListView extends StatelessWidget {
 
             return LayoutBuilder(
               builder: (context, constraints) {
-                const headerHeight = 60.0;
+                const headerHeight = 120.0;
                 final crossAxisCount = max(1, constraints.maxWidth ~/ 400);
 
                 return RefreshIndicator(
@@ -104,7 +104,7 @@ class _LocationsListView extends StatelessWidget {
                         16,
                         16 + headerHeight,
                         16,
-                        16,
+                        AppConfig.maxNavigationDockBarHeight,
                       ),
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: crossAxisCount,
