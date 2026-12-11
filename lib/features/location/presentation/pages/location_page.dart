@@ -193,14 +193,11 @@ class _DetailBody extends StatelessWidget {
                 icon: Icons.map_outlined,
                 value: location.address,
                 onTap: () {
-                  context.read<MapBloc>().add(
-                    MapLocationSelected(
-                      location,
-                      zoom: 16,
-                      newCreatedLocation: true,
-                    ),
-                  );
+                  final mapBloc = context.read<MapBloc>();
                   context.go(RouteConfig.mapUrl);
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    mapBloc.add(MapLocationSelected(location, zoom: 16));
+                  });
                 },
               ),
               const Divider(height: 24),

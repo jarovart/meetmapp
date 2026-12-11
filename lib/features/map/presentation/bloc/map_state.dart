@@ -21,6 +21,7 @@ class MapState {
   final double zoom;
   final LoadStatus status;
   final AppFailure? failure;
+  final int selectionRequestId;
 
   const MapState({
     required this.searchLocations,
@@ -36,6 +37,7 @@ class MapState {
     required this.bounds,
     required this.zoom,
     this.recenterRequestId = 0,
+    this.selectionRequestId = 0,
     this.status = LoadStatus.initial,
     this.failure,
   });
@@ -77,6 +79,7 @@ class MapState {
     LoadStatus? status,
     AppFailure? failure,
     bool clearFailure = false,
+    int? selectionRequestId,
   }) {
     return MapState(
       searchLocations: searchLocations ?? this.searchLocations,
@@ -96,6 +99,7 @@ class MapState {
       zoom: zoom ?? this.zoom,
       status: status ?? this.status,
       failure: clearFailure ? null : failure ?? this.failure,
+      selectionRequestId: selectionRequestId ?? this.selectionRequestId,
     );
   }
 }

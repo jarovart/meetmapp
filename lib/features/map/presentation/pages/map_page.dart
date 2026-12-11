@@ -86,7 +86,8 @@ class _MapPageState extends State<MapPage> {
         ),
         BlocListener<MapBloc, MapState>(
           listenWhen: (previous, current) =>
-              previous.selectedLocation != current.selectedLocation &&
+              (previous.selectedLocation != current.selectedLocation ||
+                  previous.selectionRequestId != current.selectionRequestId) &&
               current.selectedLocation != null,
           listener: (context, state) {
             final location = state.selectedLocation!;

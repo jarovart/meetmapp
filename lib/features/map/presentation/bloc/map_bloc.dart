@@ -187,6 +187,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
           selectedLocation: event.location,
           locations: [...state.locations, event.location],
           zoom: event.zoom,
+          selectionRequestId: state.selectionRequestId + 1,
         ),
       );
     } else {
