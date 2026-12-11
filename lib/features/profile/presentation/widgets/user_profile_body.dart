@@ -10,6 +10,7 @@ class ProfileBody extends StatelessWidget {
     required this.status,
     required this.profile,
     required this.isMyProfile,
+    required this.showBackBar,
     required this.onRetry,
     required this.onRefreshProfile,
   });
@@ -17,6 +18,7 @@ class ProfileBody extends StatelessWidget {
   final LoadStatus status;
   final UserProfile? profile;
   final bool isMyProfile;
+  final bool showBackBar;
   final VoidCallback onRetry;
   final Future<void> Function() onRefreshProfile;
 
@@ -49,6 +51,7 @@ class ProfileBody extends StatelessWidget {
     return ProfileScaffold(
       profile: loaded,
       isMyProfile: isMyProfile,
+      showBackBar: showBackBar,
       onRefreshProfile: onRefreshProfile,
     );
   }

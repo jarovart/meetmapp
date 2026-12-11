@@ -30,6 +30,7 @@ class _MyProfilePageState extends State<MyProfilePage> {
           status: state.status,
           profile: state.profile,
           isMyProfile: true,
+          showBackBar: false,
           onRetry: () => context.read<MyProfileCubit>().load(),
           onRefreshProfile: () => context.read<MyProfileCubit>().load(),
         ),

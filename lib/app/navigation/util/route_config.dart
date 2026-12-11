@@ -34,9 +34,6 @@ class RouteConfig {
   static String getProfileUrl(String username) =>
       profileUrl.replaceFirst(':username', username);
 
-  static String getProfileEditUrl(String username) =>
-      profileUrl.replaceFirst(':username', username) + editUrl;
-
   static String getLocationUrl(int locationId) =>
       locationUrl.replaceFirst(':locationId', locationId.toString());
 

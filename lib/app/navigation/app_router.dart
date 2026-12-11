@@ -68,6 +68,12 @@ final appRouter = GoRouter(
         ),
       ],
     ),
+    GoRoute(
+      path: RouteConfig.profileUrl,
+      parentNavigatorKey: _rootNavigatorKey,
+      builder: (context, state) =>
+          ProfilePage(username: state.pathParameters['username']!),
+    ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) =>
           MainNavigationShell(navigationShell: navigationShell),
@@ -87,11 +93,6 @@ final appRouter = GoRouter(
             GoRoute(
               path: RouteConfig.locationListUrl,
               builder: (_, _) => const LocationsListPage(),
-            ),
-            GoRoute(
-              path: RouteConfig.profileUrl,
-              builder: (_, state) =>
-                  ProfilePage(username: state.pathParameters['username']!),
             ),
           ],
         ),

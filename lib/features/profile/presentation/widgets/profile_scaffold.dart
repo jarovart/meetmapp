@@ -1,5 +1,7 @@
 import 'package:casttime/app/di/injection.dart';
 import 'package:casttime/app/localization/l10n_extension.dart';
+import 'package:casttime/app/navigation/widgets/back_bar.dart';
+import 'package:casttime/app/navigation/widgets/dock_container.dart';
 import 'package:casttime/features/profile/domain/model/location_list_type.dart';
 import 'package:casttime/features/profile/domain/model/user_profile.dart';
 import 'package:casttime/features/profile/presentation/cubit/created_locations_cubit.dart';
@@ -13,17 +15,24 @@ class ProfileScaffold extends StatelessWidget {
   const ProfileScaffold({
     required this.profile,
     required this.isMyProfile,
+    required this.showBackBar,
     required this.onRefreshProfile,
   });
 
   final UserProfile profile;
   final bool isMyProfile;
+  final bool showBackBar;
   final Future<void> Function() onRefreshProfile;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final tabCount = isMyProfile ? 3 : 2;
+    final content = ProfileBody(
+      profile: profile,
+      isMyProfile: isMyProfile,
+      onRefreshProfile: onRefreshProfile,
+    );
 
     return DefaultTabController(
       length: tabCount,
@@ -49,14 +58,18 @@ class ProfileScaffold extends StatelessWidget {
               )..load(),
             ),
         ],
-        child: Scaffold(
-          appBar: AppBar(title: Text(l10n.profileOf(profile.username))),
-          body: ProfileBody(
-            profile: profile,
-            isMyProfile: isMyProfile,
-            onRefreshProfile: onRefreshProfile,
-          ),
-        ),
+        child: showBackBar
+            ? Scaffold(
+                extendBody: true,
+                bottomNavigationBar: DockContainer(
+                  child: BackBarRow(title: profile.username),
+                ),
+                body: content,
+              )
+            : Scaffold(
+                appBar: AppBar(title: Text(l10n.profileOf(profile.username))),
+                body: content,
+              ),
       ),
     );
   }

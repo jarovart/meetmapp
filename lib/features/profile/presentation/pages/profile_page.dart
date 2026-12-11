@@ -44,6 +44,7 @@ class _ProfileView extends StatelessWidget {
             status: state.status,
             profile: state.profile,
             isMyProfile: isMyProfile,
+            showBackBar: true,
             onRetry: () => context.read<UserProfileBloc>().add(
               UserProfileRequested(username),
             ),
