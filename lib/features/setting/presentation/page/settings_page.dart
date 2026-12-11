@@ -29,31 +29,34 @@ class _SettingsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<SettingsFormBloc, SettingsFormState>(
-      builder: (context, state) {
-        if (state.status == LoadStatus.initial ||
-            state.status == LoadStatus.loading) {
-          return const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
+    return ColoredBox(
+      color: Theme.of(context).scaffoldBackgroundColor,
+      child: BlocBuilder<SettingsFormBloc, SettingsFormState>(
+        builder: (context, state) {
+          if (state.status == LoadStatus.initial ||
+              state.status == LoadStatus.loading) {
+            return const Scaffold(
+              body: Center(child: CircularProgressIndicator()),
+            );
+          }
+
+          final previewTheme = ThemeDesign.getPreviewThemeByAppDesign(
+            state.draft.design,
+            MediaQuery.of(context).platformBrightness,
           );
-        }
 
-        final previewTheme = ThemeDesign.getPreviewThemeByAppDesign(
-          state.draft.design,
-          MediaQuery.of(context).platformBrightness,
-        );
-
-        return Localizations.override(
-          context: context,
-          locale: _resolvePreviewLocale(state.draft.locale),
-          child: Theme(
-            data: previewTheme,
-            child: Builder(
-              builder: (context) => _SettingsScaffold(state: state),
+          return Localizations.override(
+            context: context,
+            locale: _resolvePreviewLocale(state.draft.locale),
+            child: Theme(
+              data: previewTheme,
+              child: Builder(
+                builder: (context) => _SettingsScaffold(state: state),
+              ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 

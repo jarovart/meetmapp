@@ -29,15 +29,18 @@ class _UserListView extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       bottom: false,
-      child: Column(
-        children: [
-          const _UserSearchBar(),
-          Expanded(
-            child: BlocBuilder<UserSearchBloc, UserSearchState>(
-              builder: (context, state) => _UserListBody(state: state),
+      child: ColoredBox(
+        color: Theme.of(context).scaffoldBackgroundColor,
+        child: Column(
+          children: [
+            const _UserSearchBar(),
+            Expanded(
+              child: BlocBuilder<UserSearchBloc, UserSearchState>(
+                builder: (context, state) => _UserListBody(state: state),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

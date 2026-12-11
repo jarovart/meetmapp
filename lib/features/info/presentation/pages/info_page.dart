@@ -26,28 +26,31 @@ class _InfoView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BottomBarLayoutWidget(
-      childWidget: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          const SizedBox(height: 8),
-          Center(
-            child: Image.asset(AppConfig.appIconPath, width: 72, height: 72),
-          ),
-          const SizedBox(height: 12),
-          const Text(
-            AppConfig.appName,
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 24),
-          const StatusCard(),
-          const SizedBox(height: 20),
-          const AboutCard(),
-          const SizedBox(height: 20),
-          const HomepageCard(),
-        ],
+    return ColoredBox(
+      color: Theme.of(context).scaffoldBackgroundColor,
+      child: BottomBarLayoutWidget(
+        childWidget: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SizedBox(height: 8),
+            Center(
+              child: Image.asset(AppConfig.appIconPath, width: 72, height: 72),
+            ),
+            const SizedBox(height: 12),
+            const Text(
+              AppConfig.appName,
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 24),
+            const StatusCard(),
+            const SizedBox(height: 20),
+            const AboutCard(),
+            const SizedBox(height: 20),
+            const HomepageCard(),
+          ],
+        ),
       ),
     );
   }

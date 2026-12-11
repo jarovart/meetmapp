@@ -12,36 +12,39 @@ class SupportPage extends StatelessWidget {
     final l10n = context.l10n;
     final colors = Theme.of(context).colorScheme;
 
-    return BottomBarLayoutWidget(
-      childWidget: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Icon(Icons.support_agent_outlined, size: 64, color: colors.primary),
-          const SizedBox(height: 16),
-          Text(
-            l10n.howToSupport,
-            textAlign: TextAlign.center,
-            style: Theme.of(
-              context,
-            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 8),
-          Text(l10n.sendEmail, textAlign: TextAlign.center),
-          const SizedBox(height: 28),
-          SupportCard(
-            icon: Icons.email_outlined,
-            title: l10n.writeEmail,
-            subtitle: l10n.openMailProgramm,
-            child: FilledButton.icon(
-              onPressed: _openMailApp,
-              icon: const Icon(Icons.open_in_new),
-              label: Text(l10n.contactSupport),
+    return ColoredBox(
+      color: Theme.of(context).scaffoldBackgroundColor,
+      child: BottomBarLayoutWidget(
+        childWidget: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Icon(Icons.support_agent_outlined, size: 64, color: colors.primary),
+            const SizedBox(height: 16),
+            Text(
+              l10n.howToSupport,
+              textAlign: TextAlign.center,
+              style: Theme.of(
+                context,
+              ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
             ),
-          ),
-          // const SizedBox(height: 16),
-          // const DirectMessageCard(),   // TODO: activate after backendexpansion
-        ],
+            const SizedBox(height: 8),
+            Text(l10n.sendEmail, textAlign: TextAlign.center),
+            const SizedBox(height: 28),
+            SupportCard(
+              icon: Icons.email_outlined,
+              title: l10n.writeEmail,
+              subtitle: l10n.openMailProgramm,
+              child: FilledButton.icon(
+                onPressed: _openMailApp,
+                icon: const Icon(Icons.open_in_new),
+                label: Text(l10n.contactSupport),
+              ),
+            ),
+            // const SizedBox(height: 16),
+            // const DirectMessageCard(),   // TODO: activate after backendexpansion
+          ],
+        ),
       ),
     );
   }

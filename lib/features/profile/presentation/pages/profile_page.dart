@@ -31,32 +31,35 @@ class _ProfileView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<UserProfileBloc, UserProfileState>(
-      builder: (context, state) {
-        final profileId = state.profile?.id;
-        final isMyProfile = context.select<AuthCubit, bool>(
-          (cubit) => profileId != null && cubit.state.userId == profileId,
-        );
+    return ColoredBox(
+      color: Theme.of(context).scaffoldBackgroundColor,
+      child: BlocBuilder<UserProfileBloc, UserProfileState>(
+        builder: (context, state) {
+          final profileId = state.profile?.id;
+          final isMyProfile = context.select<AuthCubit, bool>(
+            (cubit) => profileId != null && cubit.state.userId == profileId,
+          );
 
-        return ProfileBody(
-          status: state.status,
-          profile: state.profile,
-          isMyProfile: isMyProfile,
-          onRetry: () => context.read<UserProfileBloc>().add(
-            UserProfileRequested(username),
-          ),
-          onRefreshProfile: () async {
-            final bloc = context.read<UserProfileBloc>();
-            bloc.add(UserProfileRequested(username));
-            await bloc.stream
-                .firstWhere((s) => s.status != LoadStatus.loading)
-                .timeout(
-                  const Duration(seconds: 10),
-                  onTimeout: () => bloc.state,
-                );
-          },
-        );
-      },
+          return ProfileBody(
+            status: state.status,
+            profile: state.profile,
+            isMyProfile: isMyProfile,
+            onRetry: () => context.read<UserProfileBloc>().add(
+              UserProfileRequested(username),
+            ),
+            onRefreshProfile: () async {
+              final bloc = context.read<UserProfileBloc>();
+              bloc.add(UserProfileRequested(username));
+              await bloc.stream
+                  .firstWhere((s) => s.status != LoadStatus.loading)
+                  .timeout(
+                    const Duration(seconds: 10),
+                    onTimeout: () => bloc.state,
+                  );
+            },
+          );
+        },
+      ),
     );
   }
 }

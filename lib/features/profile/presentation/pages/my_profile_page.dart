@@ -23,13 +23,16 @@ class _MyProfilePageState extends State<MyProfilePage> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<MyProfileCubit, MyProfileState>(
-      builder: (context, state) => ProfileBody(
-        status: state.status,
-        profile: state.profile,
-        isMyProfile: true,
-        onRetry: () => context.read<MyProfileCubit>().load(),
-        onRefreshProfile: () => context.read<MyProfileCubit>().load(),
+    return ColoredBox(
+      color: Theme.of(context).scaffoldBackgroundColor,
+      child: BlocBuilder<MyProfileCubit, MyProfileState>(
+        builder: (context, state) => ProfileBody(
+          status: state.status,
+          profile: state.profile,
+          isMyProfile: true,
+          onRetry: () => context.read<MyProfileCubit>().load(),
+          onRefreshProfile: () => context.read<MyProfileCubit>().load(),
+        ),
       ),
     );
   }

@@ -29,7 +29,10 @@ class ProfileEditPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => getIt<ProfileEditBloc>()..add(ProfileEditStarted()),
-      child: const _ProfileEditView(),
+      child: ColoredBox(
+        color: Theme.of(context).scaffoldBackgroundColor,
+        child: const _ProfileEditView(),
+      ),
     );
   }
 }
