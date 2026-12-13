@@ -2,6 +2,7 @@ import 'package:casttime/app/localization/app_failure_localization.dart';
 import 'package:casttime/app/localization/l10n_extension.dart';
 import 'package:casttime/app/navigation/util/route_config.dart';
 import 'package:casttime/app/presentation/widget/bottombar_layout_widget.dart';
+import 'package:casttime/app/presentation/widget/password_field.dart';
 import 'package:casttime/core/failure/app_failure.dart';
 import 'package:casttime/core/result/app_result.dart';
 import 'package:casttime/features/auth/presentation/cubit/auth_cubit.dart';
@@ -143,25 +144,23 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
         AutofillGroup(
           child: Column(
             children: [
-              TextField(
+              PasswordField(
                 controller: _passwordCtrl,
                 enabled: !_loading,
-                obscureText: true,
-                autofillHints: const [AutofillHints.newPassword],
+                labelText: l10n.newPassword,
                 textInputAction: TextInputAction.next,
-                decoration: InputDecoration(labelText: l10n.newPassword),
+                validator: (v) =>
+                    (v == null || v.isEmpty) ? l10n.passwordRequired : null,
+                onFieldSubmitted: (_) => _submit(),
               ),
               const SizedBox(height: 12),
-              TextField(
+              PasswordField(
                 controller: _passwordRepeatCtrl,
-                enabled: !_loading,
-                obscureText: true,
-                autofillHints: const [AutofillHints.newPassword],
+                labelText: l10n.repeatPassword,
                 textInputAction: TextInputAction.done,
-                onSubmitted: (_) {
-                  if (!_loading) _submit();
-                },
-                decoration: InputDecoration(labelText: l10n.repeatPassword),
+                validator: (v) =>
+                    (v == null || v.isEmpty) ? l10n.passwordRequired : null,
+                onFieldSubmitted: (_) => _submit(),
               ),
             ],
           ),

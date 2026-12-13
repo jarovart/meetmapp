@@ -6,6 +6,7 @@ import 'package:casttime/app/localization/l10n_extension.dart';
 import 'package:casttime/app/navigation/util/route_config.dart';
 import 'package:casttime/app/presentation/banner/appbanner_cubit.dart';
 import 'package:casttime/app/presentation/widget/bottombar_layout_widget.dart';
+import 'package:casttime/app/presentation/widget/password_field.dart';
 import 'package:casttime/core/failure/app_failure.dart';
 import 'package:casttime/core/result/app_result.dart';
 import 'package:casttime/features/auth/presentation/cubit/auth_cubit.dart';
@@ -210,23 +211,22 @@ class _RegisterPageState extends State<RegisterPage> {
                     decoration: InputDecoration(labelText: l10n.email),
                   ),
                   const SizedBox(height: 12),
-                  TextField(
+                  PasswordField(
                     controller: _passCtrl,
                     enabled: !_loading,
-                    obscureText: true,
-                    autofillHints: const [AutofillHints.newPassword],
-                    textInputAction: TextInputAction.next,
-                    decoration: InputDecoration(labelText: l10n.password),
+                    labelText: l10n.password,
+                    validator: (v) =>
+                        (v == null || v.isEmpty) ? l10n.passwordRequired : null,
+                    onFieldSubmitted: (_) => _submit(),
                   ),
                   const SizedBox(height: 12),
-                  TextField(
+                  PasswordField(
                     controller: _passRepeatCtrl,
                     enabled: !_loading,
-                    obscureText: true,
-                    autofillHints: const [AutofillHints.newPassword],
-                    textInputAction: TextInputAction.done,
-                    onSubmitted: (_) => isDisabled ? null : _submit,
-                    decoration: InputDecoration(labelText: l10n.repeatPassword),
+                    labelText: l10n.repeatPassword,
+                    validator: (v) =>
+                        (v == null || v.isEmpty) ? l10n.passwordRequired : null,
+                    onFieldSubmitted: (_) => _submit(),
                   ),
                 ],
               ),

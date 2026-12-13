@@ -3,6 +3,7 @@ import 'package:casttime/app/localization/app_failure_localization.dart';
 import 'package:casttime/app/localization/l10n_extension.dart';
 import 'package:casttime/app/navigation/util/route_config.dart';
 import 'package:casttime/app/presentation/widget/bottombar_layout_widget.dart';
+import 'package:casttime/app/presentation/widget/password_field.dart';
 import 'package:casttime/core/failure/app_failure.dart';
 import 'package:casttime/core/result/app_result.dart';
 import 'package:casttime/features/auth/presentation/cubit/auth_cubit.dart';
@@ -106,14 +107,12 @@ class _LoginPageState extends State<LoginPage> {
                     enabled: !_loading,
                   ),
                   const SizedBox(height: 12),
-                  TextField(
+                  PasswordField(
                     controller: _passCtrl,
-                    decoration: InputDecoration(labelText: l10n.password),
-                    autofillHints: const [AutofillHints.password],
-                    obscureText: true,
-                    textInputAction: TextInputAction.done,
-                    enabled: !_loading,
-                    onSubmitted: (_) => _submit(),
+                    labelText: l10n.password,
+                    validator: (v) =>
+                        (v == null || v.isEmpty) ? l10n.passwordRequired : null,
+                    onFieldSubmitted: (_) => _submit(),
                   ),
                 ],
               ),

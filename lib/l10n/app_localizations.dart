@@ -1498,6 +1498,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose a place'**
   String get choosePlaceManually;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently remove your account and all your data'**
+  String get deleteAccountHint;
+
+  /// No description provided for @deleteAccountWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account, your events, your images and all participations will be permanently deleted. This cannot be undone.'**
+  String get deleteAccountWarning;
+
+  /// No description provided for @deleteAccountTypeUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'Type {username} to confirm:'**
+  String deleteAccountTypeUsername(Object username);
 }
 
 class _AppLocalizationsDelegate

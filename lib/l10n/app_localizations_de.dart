@@ -770,4 +770,26 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get choosePlaceManually => 'Ort wählen';
+
+  @override
+  String get showPassword => 'Passwort anzeigen';
+
+  @override
+  String get hidePassword => 'Passwort verbergen';
+
+  @override
+  String get deleteAccount => 'Konto löschen';
+
+  @override
+  String get deleteAccountHint =>
+      'Dein Konto und alle deine Daten endgültig entfernen';
+
+  @override
+  String get deleteAccountWarning =>
+      'Dein Konto, deine Events, deine Bilder und alle Teilnahmen werden unwiderruflich gelöscht. Das lässt sich nicht rückgängig machen.';
+
+  @override
+  String deleteAccountTypeUsername(Object username) {
+    return 'Gib zur Bestätigung $username ein:';
+  }
 }

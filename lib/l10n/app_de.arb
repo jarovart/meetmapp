@@ -238,5 +238,11 @@
   "logoutMessage": "Möchtest du dich abmelden?",
   "noLocationTitle": "Standort nicht verfügbar",
   "noLocationHint": "Wir konnten deine Position nicht ermitteln. Wähle einen Ort im Filter, um Locations in der Nähe zu sehen.",
-  "choosePlaceManually": "Ort wählen"
+  "choosePlaceManually": "Ort wählen",
+  "showPassword": "Passwort anzeigen",
+  "hidePassword": "Passwort verbergen",
+  "deleteAccount": "Konto löschen",
+  "deleteAccountHint": "Dein Konto und alle deine Daten endgültig entfernen",
+  "deleteAccountWarning": "Dein Konto, deine Events, deine Bilder und alle Teilnahmen werden unwiderruflich gelöscht. Das lässt sich nicht rückgängig machen.",
+  "deleteAccountTypeUsername": "Gib zur Bestätigung {username} ein:"
 }

@@ -242,5 +242,11 @@
   "logoutMessage": "Do you want to log out?",
   "noLocationTitle": "gps location not available",
   "noLocationHint": "We could not determine your position, choose a place on the filter dialog.",
-  "choosePlaceManually": "Choose a place"
+  "choosePlaceManually": "Choose a place",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "deleteAccount": "Delete account",
+  "deleteAccountHint": "Permanently remove your account and all your data",
+  "deleteAccountWarning": "Your account, your events, your images and all participations will be permanently deleted. This cannot be undone.",
+  "deleteAccountTypeUsername": "Type {username} to confirm:"
 }
